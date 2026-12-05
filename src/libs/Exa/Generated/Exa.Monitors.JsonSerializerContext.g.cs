@@ -72,6 +72,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UpdateSearchMonitorParametersWebhook))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.UpdateSearchMonitorParametersWebhookEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UpdateSearchMonitorParametersWebhookEvent), TypeInfoPropertyName = "UpdateSearchMonitorParametersWebhookEvent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ErrorResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateSearchMonitorResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateSearchMonitorResponseStatus), TypeInfoPropertyName = "CreateSearchMonitorResponseStatus2")]
@@ -86,6 +87,23 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.BatchMonitorsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.BatchMonitorsResponseAction), TypeInfoPropertyName = "BatchMonitorsResponseAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.TriggerSearchMonitorResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchMonitorRunOutputGroundingVariant1Item>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1Item))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchMonitorRunOutputGroundingVariant1ItemCitation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemCitation))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence), TypeInfoPropertyName = "SearchMonitorRunOutputGroundingVariant1ItemConfidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEvent), TypeInfoPropertyName = "MonitorWebhookEvent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorCreatedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorUpdatedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorDeletedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorRunCreatedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventData))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorRunCompletedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventDiscriminatorType), TypeInfoPropertyName = "MonitorWebhookEventDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataStatus), TypeInfoPropertyName = "SearchMonitorRunEventDataStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataFailReason), TypeInfoPropertyName = "SearchMonitorRunEventDataFailReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorContentsOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<bool?, global::Exa.SearchMonitorContentsOutputText>), TypeInfoPropertyName = "OneOfBooleanSearchMonitorContentsOutputText2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorContentsOutputText))]
@@ -168,6 +186,11 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateSearchMonitorResponseStatus?), TypeInfoPropertyName = "NullableCreateSearchMonitorResponseStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorStatus?), TypeInfoPropertyName = "NullableSearchMonitorStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.BatchMonitorsResponseAction?), TypeInfoPropertyName = "NullableBatchMonitorsResponseAction2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?), TypeInfoPropertyName = "NullableSearchMonitorRunOutputGroundingVariant1ItemConfidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEvent?), TypeInfoPropertyName = "NullableMonitorWebhookEvent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventDiscriminatorType?), TypeInfoPropertyName = "NullableMonitorWebhookEventDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataStatus?), TypeInfoPropertyName = "NullableSearchMonitorRunEventDataStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataFailReason?), TypeInfoPropertyName = "NullableSearchMonitorRunEventDataFailReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<bool?, global::Exa.SearchMonitorContentsOutputText>?), TypeInfoPropertyName = "NullableOneOfBooleanSearchMonitorContentsOutputText2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorContentsOutputTextVerbosity?), TypeInfoPropertyName = "NullableSearchMonitorContentsOutputTextVerbosity2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorContentsOutputTextIncludeSectionsVariant1Item?), TypeInfoPropertyName = "NullableSearchMonitorContentsOutputTextIncludeSectionsVariant1Item2")]
@@ -200,7 +223,10 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorContentsTextExcludeSectionsVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorWebhookEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.UpdateSearchMonitorParametersWebhookEvent>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitor>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorRunOutputGroundingVariant1Item>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorRunOutputGroundingVariant1ItemCitation>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorContentsOutputTextIncludeSectionsVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorContentsOutputTextExcludeSectionsVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorWebhookOutputEvent>))]
@@ -256,6 +282,7 @@ namespace Exa
             options.Converters.Add(new global::Exa.JsonConverters.SearchRequestOutputSchemaJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.JsonValueJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchMonitorOutputSchemaVariant1JsonConverter());
+            options.Converters.Add(new global::Exa.JsonConverters.MonitorWebhookEventJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchMonitorOutputSchemaOutputVariant1JsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.EntityJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
@@ -356,6 +383,22 @@ namespace Exa
                     || typeToConvert == typeof(global::Exa.BatchMonitorsResponseAction)
 
                     || typeToConvert == typeof(global::Exa.BatchMonitorsResponseAction?)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?)
+
+                    || typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus?)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason?)
 
                     || typeToConvert == typeof(global::Exa.SearchMonitorContentsOutputTextVerbosity)
 
@@ -560,6 +603,46 @@ namespace Exa
                 if (typeToConvert == typeof(global::Exa.BatchMonitorsResponseAction?))
                 {
                     return new global::Exa.JsonConverters.BatchMonitorsResponseActionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunOutputGroundingVariant1ItemConfidenceJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunOutputGroundingVariant1ItemConfidenceNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType))
+                {
+                    return new global::Exa.JsonConverters.MonitorWebhookEventDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType?))
+                {
+                    return new global::Exa.JsonConverters.MonitorWebhookEventDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus?))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataFailReasonJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason?))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataFailReasonNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Exa.SearchMonitorContentsOutputTextVerbosity))

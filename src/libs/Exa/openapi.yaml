@@ -870,6 +870,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "429":
@@ -959,6 +970,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "500":
@@ -1032,6 +1054,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "404":
@@ -1122,6 +1155,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "404":
@@ -1213,6 +1257,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "404":
@@ -1265,7 +1320,7 @@ paths:
     post:
       operationId: stopAgentRun
       summary: Stop a run
-      description: Complete a running Agent run early, returning the results gathered so far. You are billed for usage accrued before the stop. Currently supported only for `ultra` effort runs. If the run has already reached a terminal status, the API returns the existing run.
+      description: Complete a running Agent run early, returning the results gathered so far. You are billed for usage accrued before the stop. Supported for `high`, `xhigh`, and `ultra` effort runs. If the run has already reached a terminal status, the API returns the existing run.
       tags:
         - Agent
       parameters:
@@ -1304,6 +1359,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "404":
@@ -1413,6 +1479,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentErrorResponse"
+        "402":
+          description: The API key has exceeded its spending budget. Ask a team administrator to raise the key's budget, or use a different API key.
+          headers:
+            x-request-id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AgentApiKeyBudgetExceededResponse"
         "403":
           $ref: "#/components/responses/ForbiddenResponse"
         "404":
@@ -1669,6 +1746,8 @@ paths:
       description: Returns information about the authenticated team, including current concurrency usage and limits.
       tags:
         - Teams
+      servers:
+        - url: https://api.exa.ai/websets
       responses:
         "200":
           description: Team information retrieved successfully
@@ -2387,7 +2466,7 @@ paths:
     post:
       operationId: websets-preview
       summary: Preview a webset
-      description: Returns how a search query will be interpreted before you create a Webset, including the detected entity, generated criteria, and suggested enrichments.
+      description: Returns how a search query will be interpreted before you create a Webset, including the detected entity and generated criteria.
       tags:
         - Websets Preview
       security:
@@ -3221,6 +3300,99 @@ paths:
                 type: string
               description: Unique identifier for the request.
               required: true
+webhooks:
+  monitorEvent:
+    post:
+      operationId: monitorEventWebhook
+      summary: Monitor event
+      description: |-
+        Sent to a monitor's webhook URL for each event the monitor subscribes to. `data` is the monitor for `monitor.created`, `monitor.updated` and `monitor.deleted`, and the run for `monitor.run.created` and `monitor.run.completed`.
+
+        A monitor that lists no events receives all of them. Verify the `Exa-Signature` header with the `webhookSecret` returned when the monitor was created. Every delivery carries `Exa-Webhook-Format: monitor-event.v1`.
+      tags:
+        - Monitors
+      security: []
+      parameters:
+        - in: header
+          name: Exa-Signature
+          schema:
+            type: string
+            pattern: ^t=\d+,v1=[0-9a-f]{64}$
+            description: Signature of the delivery. `t` is the Unix time in seconds when Exa signed it. `v1` is the hex-encoded HMAC-SHA256 of `{t}.{raw request body}`, keyed with the webhook secret returned when the webhook was created. Compute the same value over the raw body and compare it before trusting the payload.
+            example: t=1757102400,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+          required: true
+          description: Signature of the delivery. `t` is the Unix time in seconds when Exa signed it. `v1` is the hex-encoded HMAC-SHA256 of `{t}.{raw request body}`, keyed with the webhook secret returned when the webhook was created. Compute the same value over the raw body and compare it before trusting the payload.
+        - in: header
+          name: User-Agent
+          schema:
+            type: string
+            const: Exa-Webhook/1.0
+            description: Identifies the request as an Exa webhook delivery.
+          required: true
+          description: Identifies the request as an Exa webhook delivery.
+        - in: header
+          name: Exa-Webhook-Format
+          schema:
+            type: string
+            const: monitor-event.v1
+            description: The format of the delivery. It names the schema of the request body, and its version changes only when the body changes in a way a receiver must handle. Check it when one endpoint receives more than one kind of Exa webhook, and reject a format the endpoint does not handle.
+          required: true
+          description: The format of the delivery. It names the schema of the request body, and its version changes only when the body changes in a way a receiver must handle. Check it when one endpoint receives more than one kind of Exa webhook, and reject a format the endpoint does not handle.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MonitorWebhookEvent"
+      responses:
+        2XX:
+          description: The delivery succeeded. Respond within 10 seconds. Any other status, a redirect, or a timeout counts as a failure, and Exa retries the event with increasing delays, up to 20 attempts.
+  websetsEvent:
+    post:
+      operationId: webhooks-event
+      summary: Websets event
+      description: |-
+        Sent to a Webhook's URL for each Event whose type the Webhook subscribes to. The body is the same Event object the Events API returns.
+
+        Verify the `Exa-Signature` header with the `secret` returned when the Webhook was created. Every delivery carries `Exa-Webhook-Format: websets-event.v1`. The `monitor.*` Events here describe Websets monitors, and their `data` differs from the `monitor.*` events a search monitor's webhook receives, which carry `monitor-event.v1`.
+      tags:
+        - Webhooks
+      security: []
+      parameters:
+        - in: header
+          name: Exa-Signature
+          schema:
+            pattern: ^t=\d+,v1=[0-9a-f]{64}$
+            description: Signature of the delivery. `t` is the Unix time in seconds when Exa signed it. `v1` is the hex-encoded HMAC-SHA256 of `{t}.{raw request body}`, keyed with the webhook secret returned when the webhook was created. Compute the same value over the raw body and compare it before trusting the payload.
+            example: t=1757102400,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+            type: string
+          required: true
+          description: Signature of the delivery. `t` is the Unix time in seconds when Exa signed it. `v1` is the hex-encoded HMAC-SHA256 of `{t}.{raw request body}`, keyed with the webhook secret returned when the webhook was created. Compute the same value over the raw body and compare it before trusting the payload.
+        - in: header
+          name: User-Agent
+          schema:
+            const: Exa-Webhook/1.0
+            description: Identifies the request as an Exa webhook delivery.
+            type: string
+          required: true
+          description: Identifies the request as an Exa webhook delivery.
+        - in: header
+          name: Exa-Webhook-Format
+          schema:
+            const: websets-event.v1
+            description: The format of the delivery. It names the schema of the request body, and its version changes only when the body changes in a way a receiver must handle. Check it when one endpoint receives more than one kind of Exa webhook, and reject a format the endpoint does not handle.
+            type: string
+          required: true
+          description: The format of the delivery. It names the schema of the request body, and its version changes only when the body changes in a way a receiver must handle. Check it when one endpoint receives more than one kind of Exa webhook, and reject a format the endpoint does not handle.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Event"
+      responses:
+        2XX:
+          description: The delivery succeeded. Respond within 10 seconds. Any other status, a redirect, or a timeout counts as a failure, and Exa retries the event with increasing delays, up to 20 attempts.
 components:
   schemas:
     SearchRequest:
@@ -3294,7 +3466,7 @@ components:
               title: auto
             - type: string
               const: lite
-              description: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, and `compliance`; a request that sets any other parameter is rejected. Lite serves content directly from Exa’s regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported.
+              description: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa’s regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported.
               title: lite
             - type: string
               const: deep-lite
@@ -3338,7 +3510,7 @@ components:
             The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications.
 
             - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications.
-            - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, and `compliance`; a request that sets any other parameter is rejected. Lite serves content directly from Exa’s regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported.
+            - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa’s regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported.
             - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search.
             - `deep`: Conducts comprehensive multi-step research with synthesis.
             - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter.
@@ -3434,6 +3606,11 @@ components:
             - type: string
               description: Additional instructions that guide generated output or agent behavior. Use this for source preferences, novelty constraints, duplication constraints, or other behavior guidance.
             - type: "null"
+        decisions:
+          anyOf:
+            - $ref: "#/components/schemas/DecisionsInput"
+            - type: "null"
+          description: Typed questions answered from the search results and returned in `decisions`.
         stream:
           anyOf:
             - type: boolean
@@ -3551,6 +3728,22 @@ components:
                           description: If true, include lightweight HTML tags in returned text instead of plain markdown-style text.
                           default: false
                         - type: "null"
+                    linkStyle:
+                      description: |-
+                        Keeps the page's links in the returned text, in the chosen format. Links are removed from the text when omitted.
+
+                        - `full`: Each link as a markdown link, `[anchor](url)`.
+                        - `citation`: Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list.
+                      oneOf:
+                        - type: string
+                          const: full
+                          description: Each link as a markdown link, `[anchor](url)`.
+                          title: full
+                        - type: string
+                          const: citation
+                          description: "Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list."
+                          title: citation
+                        - type: "null"
                     verbosity:
                       anyOf:
                         - type: string
@@ -3592,7 +3785,7 @@ components:
                           description: Exclude content classified into these semantic page sections. Section classification is best-effort.
                         - type: "null"
                   title: Advanced text options
-                  description: "Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. Set `maxAgeHours: 0` to apply `includeHtmlTags`, `verbosity`, and section filters to freshly fetched content."
+                  description: Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. `verbosity` and section filters apply to any page Exa holds with section structure, whether cached or fetched live.
             - type: "null"
         highlights:
           anyOf:
@@ -3743,7 +3936,7 @@ components:
             - type: integer
               minimum: -1
               maximum: 720
-              description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. `0` always fetches fresh content and `-1` always uses the cache. When omitted, cached content is used when available and pages without it are fetched live.
+              description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set.
             - type: "null"
         snapshotAsOf:
           anyOf:
@@ -3869,6 +4062,155 @@ components:
         - type
       additionalProperties:
         $ref: "#/components/schemas/JsonValue"
+    DecisionsInput:
+      type: object
+      properties:
+        questions:
+          type: object
+          propertyNames:
+            type: string
+            pattern: ^[A-Za-z0-9_-]{1,64}$
+          additionalProperties:
+            $ref: "#/components/schemas/DecisionQuestion"
+          minProperties: 1
+          maxProperties: 100
+          description: 1 to 100 named questions. Each answer is returned under the question's name. Names are 1 to 64 letters, digits, underscores or hyphens. A question's name, instructions and criteria together are at most 5,000 characters, and all questions' together at most 15,000.
+          example:
+            status:
+              type: choice
+              instructions: What is Mailgun's status today?
+              criteria:
+                operating: Still operating as an independent company, private or public
+                acquired: Acquired by or merged into another company
+                shut_down: Shut down or stopped operating
+            sells_to_businesses:
+              type: noul
+              instructions: Does Mailgun sell mainly to businesses rather than to consumers?
+        decisionPrompt:
+          type: string
+          maxLength: 5000
+          pattern: \S
+          description: Guidance applied to every question, such as which company the questions are about or which sources count as evidence. At most 5,000 characters.
+          example: Answer about Mailgun, the company at https://www.mailgun.com. Ignore other companies with a similar name.
+      required:
+        - questions
+      additionalProperties: false
+      description: 'Typed questions answered from the search results and returned in `decisions`, beside the usual `results`. Works with every search type, including `lite`. Not available under HIPAA, including `compliance: "hipaa"`. Such a request is rejected with a 400. When the query, `decisions.decisionPrompt` and `decisions.questions` together are too long to judge beside the results, the request is rejected with a 400 naming what to shorten.'
+      example:
+        questions:
+          status:
+            type: choice
+            instructions: What is Mailgun's status today?
+            criteria:
+              operating: Still operating as an independent company, private or public
+              acquired: Acquired by or merged into another company
+              shut_down: Shut down or stopped operating
+          sells_to_businesses:
+            type: noul
+            instructions: Does Mailgun sell mainly to businesses rather than to consumers?
+        decisionPrompt: Answer about Mailgun, the company at https://www.mailgun.com. Ignore other companies with a similar name.
+    DecisionQuestion:
+      oneOf:
+        - $ref: "#/components/schemas/DecisionNoulQuestion"
+        - $ref: "#/components/schemas/DecisionChoiceQuestion"
+        - $ref: "#/components/schemas/DecisionScoreQuestion"
+      type: object
+      discriminator:
+        propertyName: type
+        mapping:
+          noul: "#/components/schemas/DecisionNoulQuestion"
+          choice: "#/components/schemas/DecisionChoiceQuestion"
+          score: "#/components/schemas/DecisionScoreQuestion"
+    DecisionNoulQuestion:
+      type: object
+      properties:
+        type:
+          type: string
+          const: noul
+        instructions:
+          type: string
+          pattern: \S
+          description: What to decide, in plain language.
+        criteria:
+          description: What makes the statement true and what makes it false.
+          type: object
+          properties:
+            "true":
+              type: string
+              pattern: \S
+              description: When the statement is true.
+            "false":
+              type: string
+              pattern: \S
+              description: When the statement is false.
+          required:
+            - "true"
+            - "false"
+          additionalProperties: false
+      required:
+        - type
+        - instructions
+      additionalProperties: false
+      description: A yes/no question, written as a statement that is true or false. Answered with the probability that it is true.
+    DecisionChoiceQuestion:
+      type: object
+      properties:
+        type:
+          type: string
+          const: choice
+        instructions:
+          type: string
+          pattern: \S
+          description: What to decide, in plain language.
+        criteria:
+          type: object
+          propertyNames:
+            type: string
+            pattern: \S
+          additionalProperties:
+            type: string
+            pattern: \S
+          minProperties: 2
+          maxProperties: 255
+          description: 2 to 255 options. Each key is an option the answer can return, and each value describes when it applies.
+          example:
+            operating: Still operating as an independent company, private or public
+            acquired: Acquired by or merged into another company
+            shut_down: Shut down or stopped operating
+      required:
+        - type
+        - instructions
+        - criteria
+      additionalProperties: false
+      description: A pick among named options. Answered with one option, a probability for each and a confidence.
+    DecisionScoreQuestion:
+      type: object
+      properties:
+        type:
+          type: string
+          const: score
+        instructions:
+          type: string
+          pattern: \S
+          description: What to decide, in plain language.
+        criteria:
+          minItems: 2
+          maxItems: 10
+          type: array
+          items:
+            type: string
+            pattern: \S
+          description: 2 to 10 levels, lowest first. Levels are indexed from 0.
+          example:
+            - Not a software company
+            - Software, but not for developers or data teams
+            - Builds software for developers or data teams
+      required:
+        - type
+        - instructions
+        - criteria
+      additionalProperties: false
+      description: A rating against ordered levels. Answered with the probability-weighted mean of the level indices, a probability for each level and a confidence.
     ContentsRequest:
       type: object
       properties:
@@ -3929,6 +4271,22 @@ components:
                           description: If true, include lightweight HTML tags in returned text instead of plain markdown-style text.
                           default: false
                         - type: "null"
+                    linkStyle:
+                      description: |-
+                        Keeps the page's links in the returned text, in the chosen format. Links are removed from the text when omitted.
+
+                        - `full`: Each link as a markdown link, `[anchor](url)`.
+                        - `citation`: Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list.
+                      oneOf:
+                        - type: string
+                          const: full
+                          description: Each link as a markdown link, `[anchor](url)`.
+                          title: full
+                        - type: string
+                          const: citation
+                          description: "Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list."
+                          title: citation
+                        - type: "null"
                     verbosity:
                       anyOf:
                         - type: string
@@ -3970,7 +4328,7 @@ components:
                           description: Exclude content classified into these semantic page sections. Section classification is best-effort.
                         - type: "null"
                   title: Advanced text options
-                  description: "Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. Set `maxAgeHours: 0` to apply `includeHtmlTags`, `verbosity`, and section filters to freshly fetched content."
+                  description: Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. `verbosity` and section filters apply to any page Exa holds with section structure, whether cached or fetched live.
             - type: "null"
         highlights:
           anyOf:
@@ -4117,7 +4475,7 @@ components:
             - type: integer
               minimum: -1
               maximum: 720
-              description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. `0` always fetches fresh content and `-1` always uses the cache. When omitted, cached content is used when available and pages without it are fetched live.
+              description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, a cached copy of any age is used when available, and pages without one are fetched live.
             - type: "null"
         snapshotAsOf:
           anyOf:
@@ -4536,7 +4894,7 @@ components:
                       description: Exclude content classified into these semantic page sections. Section classification is best-effort.
                     - type: "null"
               title: Advanced text options
-              description: "Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. Set `maxAgeHours: 0` to apply `includeHtmlTags`, `verbosity`, and section filters to freshly fetched content."
+              description: Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. `verbosity` and section filters apply to any page Exa holds with section structure, whether cached or fetched live.
         highlights:
           description: Text snippets the LLM identifies as most relevant from each page.
           oneOf:
@@ -4664,7 +5022,7 @@ components:
           type: integer
           minimum: -1
           maximum: 720
-          description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. `0` always fetches fresh content and `-1` always uses the cache. When omitted, cached content is used when available and pages without it are fetched live.
+          description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set.
         filterEmptyResults:
           type: boolean
           description: Filter out results with no content
@@ -5147,6 +5505,8 @@ components:
         searchTime:
           type: number
           description: Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency.
+        decisions:
+          $ref: "#/components/schemas/SearchDecisionsOutput"
         warnings:
           description: Warnings about the request, such as a field that has no effect. Log them; do not pass them to a model. Omitted when there are none.
           type: array
@@ -5192,6 +5552,8 @@ components:
         searchTime:
           type: number
           description: Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency.
+        decisions:
+          $ref: "#/components/schemas/SearchDecisionsOutput"
         warnings:
           description: Warnings about the request, such as a field that has no effect. Log them; do not pass them to a model. Omitted when there are none.
           type: array
@@ -6319,6 +6681,37 @@ components:
       required:
         - error
       additionalProperties: false
+    AgentApiKeyBudgetExceededResponse:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          description: HTTP status code of the response.
+        timestamp:
+          type: string
+          format: date-time
+          description: When the error occurred.
+        message:
+          type: string
+          description: What went wrong and how to resolve it.
+        error:
+          type: string
+          const: API_KEY_BUDGET_EXCEEDED
+          description: Machine-readable error tag.
+        path:
+          type: string
+          description: Request path that failed.
+        requestId:
+          type: string
+          description: ID of the failed request, for support.
+      required:
+        - statusCode
+        - timestamp
+        - message
+        - error
+        - path
+        - requestId
+      additionalProperties: false
     AgentRunList:
       type: object
       properties:
@@ -6561,6 +6954,249 @@ components:
         - name
         - concurrency
         - limits
+      additionalProperties: false
+    MonitorWebhookEvent:
+      discriminator:
+        propertyName: type
+      oneOf:
+        - type: object
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the event. A retried delivery repeats the id, so use it to ignore duplicates.
+            object:
+              type: string
+              const: event
+              description: The type of object
+            type:
+              type: string
+              const: monitor.created
+              description: The type of event
+            data:
+              $ref: "#/components/schemas/SearchMonitor"
+            createdAt:
+              type: string
+              format: date-time
+              description: When the event occurred
+          required:
+            - id
+            - object
+            - type
+            - data
+            - createdAt
+          additionalProperties: false
+          title: MonitorCreatedWebhookEvent
+        - type: object
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the event. A retried delivery repeats the id, so use it to ignore duplicates.
+            object:
+              type: string
+              const: event
+              description: The type of object
+            type:
+              type: string
+              const: monitor.updated
+              description: The type of event
+            data:
+              $ref: "#/components/schemas/SearchMonitor"
+            createdAt:
+              type: string
+              format: date-time
+              description: When the event occurred
+          required:
+            - id
+            - object
+            - type
+            - data
+            - createdAt
+          additionalProperties: false
+          title: MonitorUpdatedWebhookEvent
+        - type: object
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the event. A retried delivery repeats the id, so use it to ignore duplicates.
+            object:
+              type: string
+              const: event
+              description: The type of object
+            type:
+              type: string
+              const: monitor.deleted
+              description: The type of event
+            data:
+              $ref: "#/components/schemas/SearchMonitor"
+            createdAt:
+              type: string
+              format: date-time
+              description: When the event occurred
+          required:
+            - id
+            - object
+            - type
+            - data
+            - createdAt
+          additionalProperties: false
+          title: MonitorDeletedWebhookEvent
+        - type: object
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the event. A retried delivery repeats the id, so use it to ignore duplicates.
+            object:
+              type: string
+              const: event
+              description: The type of object
+            type:
+              type: string
+              const: monitor.run.created
+              description: The type of event
+            data:
+              $ref: "#/components/schemas/SearchMonitorRunEventData"
+            createdAt:
+              type: string
+              format: date-time
+              description: When the event occurred
+          required:
+            - id
+            - object
+            - type
+            - data
+            - createdAt
+          additionalProperties: false
+          title: MonitorRunCreatedWebhookEvent
+        - type: object
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the event. A retried delivery repeats the id, so use it to ignore duplicates.
+            object:
+              type: string
+              const: event
+              description: The type of object
+            type:
+              type: string
+              const: monitor.run.completed
+              description: The type of event
+            data:
+              $ref: "#/components/schemas/SearchMonitorRunEventData"
+            createdAt:
+              type: string
+              format: date-time
+              description: When the event occurred
+          required:
+            - id
+            - object
+            - type
+            - data
+            - createdAt
+          additionalProperties: false
+          title: MonitorRunCompletedWebhookEvent
+    SearchMonitorRunEventData:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the run
+        monitorId:
+          type: string
+          description: The monitor this run belongs to
+        status:
+          type: string
+          enum:
+            - pending
+            - running
+            - completed
+            - failed
+            - cancelled
+          description: The status of the run
+        output:
+          anyOf:
+            - $ref: "#/components/schemas/SearchMonitorRunOutput"
+            - type: "null"
+          description: The output of the run. Null until the run completes.
+        failReason:
+          anyOf:
+            - type: string
+              enum:
+                - api_key_invalid
+                - insufficient_credits
+                - invalid_params
+                - rate_limited
+                - source_not_available
+                - forbidden
+                - search_unavailable
+                - search_failed
+                - internal_error
+            - type: "null"
+          description: The reason the run failed. Null unless status is `failed`. `source_not_available` means the search requested a domain Exa cannot return (remove it from the search), and `forbidden` means the request was otherwise not permitted.
+        startedAt:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          description: When the run started executing
+          format: date-time
+        completedAt:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          description: When the run completed successfully
+          format: date-time
+        failedAt:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          description: When the run failed
+          format: date-time
+        cancelledAt:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          description: When the run was cancelled
+          format: date-time
+        durationMs:
+          anyOf:
+            - type: integer
+            - type: "null"
+          description: Total execution time in milliseconds
+        createdAt:
+          type: string
+          format: date-time
+          description: When the run was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: When the run was last updated
+        metadata:
+          anyOf:
+            - type: object
+              propertyNames:
+                type: string
+              additionalProperties:
+                type: string
+              description: Caller-provided key-value metadata for your own tracking.
+            - type: "null"
+          description: The metadata of the monitor that produced the run. Null when the monitor has none.
+      required:
+        - id
+        - monitorId
+        - status
+        - output
+        - failReason
+        - startedAt
+        - completedAt
+        - failedAt
+        - cancelledAt
+        - durationMs
+        - createdAt
+        - updatedAt
+        - metadata
       additionalProperties: false
     AnswerStreamChunk:
       description: "Schema for each JSON payload emitted in an `/answer` server-sent event stream. Each event is emitted as `data: <json>`."
@@ -7491,12 +8127,140 @@ components:
           additionalProperties: false
       additionalProperties: false
       description: Estimated dollar cost of the request. Which fields appear depends on the endpoint.
+    SearchDecisionsOutput:
+      type: object
+      properties:
+        answers:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            $ref: "#/components/schemas/DecisionAnswerOutput"
+          description: One answer for every question, keyed by the question's name.
+      required:
+        - answers
+      additionalProperties: false
+      description: Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set.
+    DecisionAnswerOutput:
+      oneOf:
+        - $ref: "#/components/schemas/DecisionNoulAnswerOutput"
+        - $ref: "#/components/schemas/DecisionChoiceAnswerOutput"
+        - $ref: "#/components/schemas/DecisionScoreAnswerOutput"
+        - $ref: "#/components/schemas/DecisionRefusalOutput"
+      type: object
+      discriminator:
+        propertyName: type
+        mapping:
+          noul: "#/components/schemas/DecisionNoulAnswerOutput"
+          choice: "#/components/schemas/DecisionChoiceAnswerOutput"
+          score: "#/components/schemas/DecisionScoreAnswerOutput"
+          refusal: "#/components/schemas/DecisionRefusalOutput"
+    DecisionNoulAnswerOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          const: noul
+        noul:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Probability from 0 to 1 that the statement is true.
+      required:
+        - type
+        - noul
+      additionalProperties: false
+    DecisionChoiceAnswerOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          const: choice
+        choice:
+          type: string
+          description: The most likely option.
+        probabilities:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            type: number
+            minimum: 0
+            maximum: 1
+          description: The probability of each option, keyed by option.
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: The model's confidence in the answer, from 0 to 1.
+      required:
+        - type
+        - choice
+        - probabilities
+        - confidence
+      additionalProperties: false
+    DecisionScoreAnswerOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          const: score
+        score:
+          type: number
+          minimum: 0
+          description: Probability-weighted mean of the level indices, from 0 to the number of levels minus 1. Can be fractional.
+        legend:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            type: string
+          description: Each level's description from the question's `criteria`, keyed by the level's index from 0 as a string.
+          example:
+            "0": Not a software company
+            "1": Software, but not for developers or data teams
+            "2": Builds software for developers or data teams
+        probabilities:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            type: number
+            minimum: 0
+            maximum: 1
+          description: The probability of each level, keyed by the level's index as in `legend`.
+          example:
+            "0": 0
+            "1": 0.02
+            "2": 0.98
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: The model's confidence in the answer, from 0 to 1.
+      required:
+        - type
+        - score
+        - legend
+        - probabilities
+        - confidence
+      additionalProperties: false
+    DecisionRefusalOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          const: refusal
+      required:
+        - type
+      additionalProperties: false
+      description: No answer for this question. Handle it as its own outcome, not as false, the first option or a zero score.
     SearchWarningOutput:
       type: object
       properties:
         code:
           type: string
-          description: "Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. Codes are an open set: tolerate codes you do not recognize."
+          description: "Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. `DECISIONS_UNAVAILABLE`: the decisions could not be made, every question is answered `refusal`, the results are unaffected, and a retry may answer. Codes are an open set: tolerate codes you do not recognize."
           example: IGNORED_FIELD
         path:
           type: string
@@ -7516,7 +8280,7 @@ components:
       properties:
         code:
           type: string
-          description: "Machine-readable notice code, UPPER_SNAKE. `RESTRICTIONS_RELAXED`: the `site:` or exact-phrase restrictions written in the query matched nothing, so the results come from a search with them removed; filters set in the request body were kept. Codes are an open set: tolerate codes you do not recognize."
+          description: Machine-readable notice code. Handle codes you do not recognize without failing. See [notice codes](https://exa.ai/docs/search/best-practices#notice-codes) for what each code means.
           example: RESTRICTIONS_RELAXED
         path:
           type: string
@@ -7825,6 +8589,8 @@ components:
           anyOf:
             - $ref: "#/components/schemas/SearchSynthesisOutputOutput"
             - type: "null"
+        decisions:
+          $ref: "#/components/schemas/SearchDecisionsOutput"
         searchTime:
           type: number
           description: Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency.
@@ -8084,7 +8850,7 @@ components:
                     - type: "null"
               additionalProperties: false
               title: Advanced text options
-              description: "Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. Set `maxAgeHours: 0` to apply `includeHtmlTags`, `verbosity`, and section filters to freshly fetched content."
+              description: Advanced options for controlling text extraction. Use this when you need to limit text length or include HTML structure. `verbosity` and section filters apply to any page Exa holds with section structure, whether cached or fetched live.
         highlights:
           description: Text snippets the LLM identifies as most relevant from each page.
           oneOf:
@@ -8214,7 +8980,7 @@ components:
           type: integer
           minimum: -1
           maximum: 720
-          description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. `0` always fetches fresh content and `-1` always uses the cache. When omitted, cached content is used when available and pages without it are fetched live.
+          description: Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set.
         filterEmptyResults:
           type: boolean
           description: Filter out results with no content
@@ -9378,6 +10144,36 @@ components:
           type: object
           description: Recall metrics for the search, null if not yet computed or requested.
           nullable: true
+        costDollars:
+          properties:
+            total:
+              minimum: 0
+              description: Total cost of the search in dollars, including the emails and phone numbers found for its items.
+              type: number
+            agentCompute:
+              minimum: 0
+              description: Cost of the model usage the search needed, in dollars.
+              type: number
+            search:
+              minimum: 0
+              description: Cost of the Exa searches the search ran, in dollars.
+              type: number
+            emails:
+              minimum: 0
+              description: Cost of the emails that enrichments found for the items the search added, in dollars.
+              type: number
+            phoneNumbers:
+              minimum: 0
+              description: Cost of the phone numbers that enrichments found for the items the search added, in dollars.
+              type: number
+          required:
+            - total
+            - agentCompute
+            - search
+            - emails
+            - phoneNumbers
+          description: What the search cost, in dollars. Returned once the search has finished, for teams on the pay-as-you-go plan, which is charged for what each search uses. Omitted for teams on other plans. `emails`, `phoneNumbers` and `total` keep growing after the search has finished, as enrichments find contact details for its items. They are final once the Webset's status is `idle`, and grow again if an enrichment is added or changed. This response value is not an invoice record.
+          type: object
         metadata:
           default: {}
           description: Set of key-value pairs you want to associate with this object.

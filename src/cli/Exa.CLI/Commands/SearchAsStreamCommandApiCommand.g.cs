@@ -81,6 +81,8 @@ internal static partial class SearchAsStreamCommandApiCommand
     private static readonly SearchRequestOptionSet SearchRequestOptionSetOptions = SearchRequestOptionSet.Create();
 
     private static readonly ContentsOptionsOptionSet ContentsOptions = ContentsOptionsOptionSet.Create(@"contents");
+
+    private static readonly DecisionsInputOptionSet DecisionsOptions = DecisionsInputOptionSet.Create(@"decisions");
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -124,7 +126,7 @@ Perform a search with an Exa prompt-engineered query and retrieve a list of rele
                         command.Options.Add(SearchRequestOptionSetOptions.SystemPrompt);                        command.Options.Add(ContentsOptions.LivecrawlTimeout);
                         command.Options.Add(ContentsOptions.MaxAgeHours);
                         command.Options.Add(ContentsOptions.CrawledBeforeDate);
-                        command.Options.Add(ContentsOptions.Subpages);
+                        command.Options.Add(ContentsOptions.Subpages);                        command.Options.Add(DecisionsOptions.DecisionPrompt);
           command.Options.Add(Input);
           command.Options.Add(RequestJson);
           command.Options.Add(RequestFile);
@@ -185,6 +187,17 @@ Perform a search with an Exa prompt-engineered query and retrieve a list of rele
 
                                 }
                                 : __ContentsBase;
+
+                        var __DecisionsBase = __requestBase is { } __DecisionsBaseValue ? __DecisionsBaseValue.Decisions : default;                        var decisionsDecisionPrompt = CliRuntime.WasSpecified(parseResult, DecisionsOptions.DecisionPrompt) ? parseResult.GetValue(DecisionsOptions.DecisionPrompt) : (__DecisionsBase is { } __DecisionsdecisionPromptBaseValue ? __DecisionsdecisionPromptBaseValue.DecisionPrompt : default);
+                        var __DecisionsSpecified = CliRuntime.WasSpecified(parseResult, DecisionsOptions.DecisionPrompt);
+                        var decisions =
+                            __DecisionsSpecified || __DecisionsBase is not null
+                                ? new global::Exa.DecisionsInput
+                                {
+	                                DecisionPrompt = decisionsDecisionPrompt,
+	                                Questions = __DecisionsBase is not null ? __DecisionsBase.Questions : throw new CliException(@"Decisions.questions is required when using decisions options. Provide it with --request-json or --request-file."),
+                                }
+                                : __DecisionsBase;
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -209,6 +222,7 @@ Perform a search with an Exa prompt-engineered query and retrieve a list of rele
                                     userIdentifier: userIdentifier,
                                     systemPrompt: systemPrompt,
                                     contents: contents,
+                                    decisions: decisions,
                                     cancellationToken: cancellationToken);
 
                                 await foreach (var item in response.WithCancellation(cancellationToken).ConfigureAwait(false))

@@ -41,6 +41,8 @@ namespace Exa.JsonConverters
             if (__jsonProps.Contains("costDollars.search")) __score0++;
             if (__jsonProps.Contains("costDollars.summary")) __score0++;
             if (__jsonProps.Contains("costDollars.total")) __score0++;
+            if (__jsonProps.Contains("decisions")) __score0++;
+            if (__jsonProps.Contains("decisions.answers")) __score0++;
             if (__jsonProps.Contains("notices")) __score0++;
             if (__jsonProps.Contains("output")) __score0++;
             if (__jsonProps.Contains("output.content")) __score0++;
@@ -57,6 +59,8 @@ namespace Exa.JsonConverters
             if (__jsonProps.Contains("costDollars.search")) __score1++;
             if (__jsonProps.Contains("costDollars.summary")) __score1++;
             if (__jsonProps.Contains("costDollars.total")) __score1++;
+            if (__jsonProps.Contains("decisions")) __score1++;
+            if (__jsonProps.Contains("decisions.answers")) __score1++;
             if (__jsonProps.Contains("notices")) __score1++;
             if (__jsonProps.Contains("requestId")) __score1++;
             if (__jsonProps.Contains("resolvedSearchType")) __score1++;

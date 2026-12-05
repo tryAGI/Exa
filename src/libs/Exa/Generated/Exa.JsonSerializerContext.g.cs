@@ -35,6 +35,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OutputSchemaObject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchRequestOutputSchemaDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchRequestOutputSchemaDiscriminatorType), TypeInfoPropertyName = "SearchRequestOutputSchemaDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionsInput))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<bool?, global::Exa.SearchRequestContextVariant1>))]
     #pragma warning restore CS0618
@@ -64,6 +65,14 @@ namespace Exa
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsOptionsLivecrawl), TypeInfoPropertyName = "ContentsOptionsLivecrawl2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<string, global::System.Collections.Generic.IList<string>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Exa.DecisionQuestion>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionQuestion), TypeInfoPropertyName = "DecisionQuestion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionNoulQuestion))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionChoiceQuestion))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionScoreQuestion))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionQuestionDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionQuestionDiscriminatorType), TypeInfoPropertyName = "DecisionQuestionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionNoulQuestionCriteria))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsRequestCompliance), TypeInfoPropertyName = "ContentsRequestCompliance2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<bool?, global::Exa.ContentsRequestTextVariant1>))]
@@ -158,6 +167,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchResultOutput>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchResultOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CostDollarsOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchDecisionsOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchWarningOutput>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchWarningOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchNoticeOutput>))]
@@ -245,6 +255,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentRunEvent))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentRunEventEvent), TypeInfoPropertyName = "AgentRunEventEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentErrorResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentApiKeyBudgetExceededResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentRunList))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.AgentRun>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DeleteAgentRunResponse))]
@@ -259,6 +270,17 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetsTeamInfo))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetsTeamInfoConcurrency))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetsTeamInfoLimits))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEvent), TypeInfoPropertyName = "MonitorWebhookEvent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorCreatedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorUpdatedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorDeletedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorRunCreatedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventData))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventMonitorRunCompletedWebhookEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventDiscriminatorType), TypeInfoPropertyName = "MonitorWebhookEventDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataStatus), TypeInfoPropertyName = "SearchMonitorRunEventDataStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataFailReason), TypeInfoPropertyName = "SearchMonitorRunEventDataFailReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AnswerStreamChunk), TypeInfoPropertyName = "AnswerStreamChunk2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AnswerStreamCitationsChunkOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AnswerStreamCostChunkOutput))]
@@ -319,6 +341,14 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchPublicationEntityOutputPropertiesAuthor))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CostDollarsOutputSearch))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CostDollarsOutputContents))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Exa.DecisionAnswerOutput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionAnswerOutput), TypeInfoPropertyName = "DecisionAnswerOutput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionNoulAnswerOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionChoiceAnswerOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionScoreAnswerOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionRefusalOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionAnswerOutputDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionAnswerOutputDiscriminatorType), TypeInfoPropertyName = "DecisionAnswerOutputDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchSynthesisOutputOutputGroundingItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchSynthesisOutputOutputGroundingItem))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchSynthesisOutputOutputGroundingItemCitation>))]
@@ -470,6 +500,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetSearchRecallExpected))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetSearchRecallExpectedConfidence), TypeInfoPropertyName = "WebsetSearchRecallExpectedConfidence2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetSearchRecallExpectedBounds))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetSearchCostDollars))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetSearchCanceledReason), TypeInfoPropertyName = "WebsetSearchCanceledReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ImportObject), TypeInfoPropertyName = "ImportObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ImportStatus), TypeInfoPropertyName = "ImportStatus2")]
@@ -502,6 +533,18 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.EnrichmentResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetItemPersonPropertiesPerson))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetItemPersonPropertiesPersonCompany))]
+    internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.WebsetItemPersonProperties, global::Exa.WebsetItemCompanyProperties, global::Exa.WebsetItemArticleProperties, global::Exa.WebsetItemResearchPaperProperties, global::Exa.WebsetItemCustomProperties>), TypeInfoPropertyName = "WebsetItemCustomProperties_976e7369ebb8440c")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.WebsetItemPersonProperties, global::Exa.WebsetItemCompanyProperties, global::Exa.WebsetItemArticleProperties, global::Exa.WebsetItemResearchPaperProperties, global::Exa.WebsetItemCustomProperties>?), TypeInfoPropertyName = "WebsetItemCustomProperties_2a7882e053a7bb38")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.WebsetItemPersonPropertiesPersonWorkHistoryItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetItemPersonPropertiesPersonWorkHistoryItem))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetItemPersonPropertiesPersonWorkHistoryItemDates))]
@@ -533,18 +576,6 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.PreviewWebsetResponseEnrichment>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.PreviewWebsetResponseEnrichment))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.PreviewWebsetResponseEnrichmentFormat), TypeInfoPropertyName = "PreviewWebsetResponseEnrichmentFormat2")]
-    internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.WebsetItemPersonProperties, global::Exa.WebsetItemCompanyProperties, global::Exa.WebsetItemArticleProperties, global::Exa.WebsetItemResearchPaperProperties, global::Exa.WebsetItemCustomProperties>), TypeInfoPropertyName = "WebsetItemCustomProperties_976e7369ebb8440c")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.WebsetItemPersonProperties, global::Exa.WebsetItemCompanyProperties, global::Exa.WebsetItemArticleProperties, global::Exa.WebsetItemResearchPaperProperties, global::Exa.WebsetItemCustomProperties>?), TypeInfoPropertyName = "WebsetItemCustomProperties_2a7882e053a7bb38")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.PreviewWebsetResponseEnrichmentOption>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.PreviewWebsetResponseEnrichmentOption))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.WebsetItemPreview>))]
@@ -600,6 +631,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.EventsListType>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.EventsListType), TypeInfoPropertyName = "EventsListType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.ErrorResponse, global::Exa.X402PaymentChallenge>), TypeInfoPropertyName = "OneOfErrorResponseX402PaymentChallenge2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>), TypeInfoPropertyName = "OneOfErrorResponseAgentApiKeyBudgetExceededResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
@@ -613,6 +645,8 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsOptionsTextVariant1ExcludeSectionsVariant1Item?), TypeInfoPropertyName = "NullableContentsOptionsTextVariant1ExcludeSectionsVariant1Item2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsOptionsHighlightsVariant1Verbosity?), TypeInfoPropertyName = "NullableContentsOptionsHighlightsVariant1Verbosity2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsOptionsLivecrawl?), TypeInfoPropertyName = "NullableContentsOptionsLivecrawl2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionQuestion?), TypeInfoPropertyName = "NullableDecisionQuestion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionQuestionDiscriminatorType?), TypeInfoPropertyName = "NullableDecisionQuestionDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsRequestCompliance?), TypeInfoPropertyName = "NullableContentsRequestCompliance2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsRequestTextVariant1Verbosity?), TypeInfoPropertyName = "NullableContentsRequestTextVariant1Verbosity2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ContentsRequestTextVariant1IncludeSectionsVariant1Item?), TypeInfoPropertyName = "NullableContentsRequestTextVariant1IncludeSectionsVariant1Item2")]
@@ -662,6 +696,10 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentGroundingConfidence?), TypeInfoPropertyName = "NullableAgentGroundingConfidence2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AgentRunEventEvent?), TypeInfoPropertyName = "NullableAgentRunEventEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.BatchStatus?), TypeInfoPropertyName = "NullableBatchStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEvent?), TypeInfoPropertyName = "NullableMonitorWebhookEvent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.MonitorWebhookEventDiscriminatorType?), TypeInfoPropertyName = "NullableMonitorWebhookEventDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataStatus?), TypeInfoPropertyName = "NullableSearchMonitorRunEventDataStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunEventDataFailReason?), TypeInfoPropertyName = "NullableSearchMonitorRunEventDataFailReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.AnswerStreamChunk?), TypeInfoPropertyName = "NullableAnswerStreamChunk2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchStreamChunk?), TypeInfoPropertyName = "NullableSearchStreamChunk2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchStreamChunkDiscriminatorType?), TypeInfoPropertyName = "NullableSearchStreamChunkDiscriminatorType2")]
@@ -670,6 +708,8 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchCompanyEntityOutputPropertiesResearchNotableWorkType?), TypeInfoPropertyName = "NullableSearchCompanyEntityOutputPropertiesResearchNotableWorkType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchPersonEntityOutputPropertiesResearchNotableWorkType?), TypeInfoPropertyName = "NullableSearchPersonEntityOutputPropertiesResearchNotableWorkType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchPublicationEntityOutputPropertiesType?), TypeInfoPropertyName = "NullableSearchPublicationEntityOutputPropertiesType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionAnswerOutput?), TypeInfoPropertyName = "NullableDecisionAnswerOutput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.DecisionAnswerOutputDiscriminatorType?), TypeInfoPropertyName = "NullableDecisionAnswerOutputDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchSynthesisOutputOutputGroundingItemConfidence?), TypeInfoPropertyName = "NullableSearchSynthesisOutputOutputGroundingItemConfidence2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchStreamGroundingChunkOutputGroundingItemConfidence?), TypeInfoPropertyName = "NullableSearchStreamGroundingChunkOutputGroundingItemConfidence2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<bool?, global::Exa.SearchMonitorContentsOutputText>?), TypeInfoPropertyName = "NullableOneOfBooleanSearchMonitorContentsOutputText2")]
@@ -743,6 +783,7 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.WebsetsGetExpandItem?), TypeInfoPropertyName = "NullableWebsetsGetExpandItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.EventsListType?), TypeInfoPropertyName = "NullableEventsListType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.ErrorResponse, global::Exa.X402PaymentChallenge>?), TypeInfoPropertyName = "NullableOneOfErrorResponseX402PaymentChallenge2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>?), TypeInfoPropertyName = "NullableOneOfErrorResponseAgentApiKeyBudgetExceededResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.JsonValue?>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.ContentsOptionsTextVariant1IncludeSectionsVariant1Item>))]
@@ -884,13 +925,16 @@ namespace Exa
         {
             options.Converters.Add(new global::Exa.JsonConverters.SearchRequestOutputSchemaJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.JsonValueJsonConverter());
+            options.Converters.Add(new global::Exa.JsonConverters.DecisionQuestionJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchMonitorOutputSchemaVariant1JsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchResponseJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.FindSimilarResultEntitieJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.AgentStopReasonJsonConverter());
+            options.Converters.Add(new global::Exa.JsonConverters.MonitorWebhookEventJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.AnswerStreamChunkJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchStreamChunkJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchResultOutputEntitieJsonConverter());
+            options.Converters.Add(new global::Exa.JsonConverters.DecisionAnswerOutputJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.SearchMonitorOutputSchemaOutputVariant1JsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.EntityJsonConverter());
             options.Converters.Add(new global::Exa.JsonConverters.CreateImportParametersJsonConverter());
@@ -936,6 +980,13 @@ namespace Exa
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.WebsetItemPersonProperties, global::Exa.WebsetItemCompanyProperties, global::Exa.WebsetItemArticleProperties, global::Exa.WebsetItemResearchPaperProperties, global::Exa.WebsetItemCustomProperties>());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.X402PaymentChallenge>());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.X402PaymentChallenge>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.ErrorResponse, global::Exa.AgentApiKeyBudgetExceededResponse>());
             options.Converters.Add(new global::Exa.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -989,6 +1040,10 @@ namespace Exa
                     || typeToConvert == typeof(global::Exa.ContentsOptionsLivecrawl)
 
                     || typeToConvert == typeof(global::Exa.ContentsOptionsLivecrawl?)
+
+                    || typeToConvert == typeof(global::Exa.DecisionQuestionDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Exa.DecisionQuestionDiscriminatorType?)
 
                     || typeToConvert == typeof(global::Exa.ContentsRequestCompliance)
 
@@ -1134,6 +1189,18 @@ namespace Exa
 
                     || typeToConvert == typeof(global::Exa.BatchStatus?)
 
+                    || typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus?)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason)
+
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason?)
+
                     || typeToConvert == typeof(global::Exa.SearchStreamChunkDiscriminatorType)
 
                     || typeToConvert == typeof(global::Exa.SearchStreamChunkDiscriminatorType?)
@@ -1153,6 +1220,10 @@ namespace Exa
                     || typeToConvert == typeof(global::Exa.SearchPublicationEntityOutputPropertiesType)
 
                     || typeToConvert == typeof(global::Exa.SearchPublicationEntityOutputPropertiesType?)
+
+                    || typeToConvert == typeof(global::Exa.DecisionAnswerOutputDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Exa.DecisionAnswerOutputDiscriminatorType?)
 
                     || typeToConvert == typeof(global::Exa.SearchSynthesisOutputOutputGroundingItemConfidence)
 
@@ -1469,6 +1540,16 @@ namespace Exa
                 if (typeToConvert == typeof(global::Exa.ContentsOptionsLivecrawl?))
                 {
                     return new global::Exa.JsonConverters.ContentsOptionsLivecrawlNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.DecisionQuestionDiscriminatorType))
+                {
+                    return new global::Exa.JsonConverters.DecisionQuestionDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.DecisionQuestionDiscriminatorType?))
+                {
+                    return new global::Exa.JsonConverters.DecisionQuestionDiscriminatorTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Exa.ContentsRequestCompliance))
@@ -1831,6 +1912,36 @@ namespace Exa
                     return new global::Exa.JsonConverters.BatchStatusNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType))
+                {
+                    return new global::Exa.JsonConverters.MonitorWebhookEventDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.MonitorWebhookEventDiscriminatorType?))
+                {
+                    return new global::Exa.JsonConverters.MonitorWebhookEventDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataStatus?))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataFailReasonJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.SearchMonitorRunEventDataFailReason?))
+                {
+                    return new global::Exa.JsonConverters.SearchMonitorRunEventDataFailReasonNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Exa.SearchStreamChunkDiscriminatorType))
                 {
                     return new global::Exa.JsonConverters.SearchStreamChunkDiscriminatorTypeJsonConverter();
@@ -1879,6 +1990,16 @@ namespace Exa
                 if (typeToConvert == typeof(global::Exa.SearchPublicationEntityOutputPropertiesType?))
                 {
                     return new global::Exa.JsonConverters.SearchPublicationEntityOutputPropertiesTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.DecisionAnswerOutputDiscriminatorType))
+                {
+                    return new global::Exa.JsonConverters.DecisionAnswerOutputDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.DecisionAnswerOutputDiscriminatorType?))
+                {
+                    return new global::Exa.JsonConverters.DecisionAnswerOutputDiscriminatorTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Exa.SearchSynthesisOutputOutputGroundingItemConfidence))

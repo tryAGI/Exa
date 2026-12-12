@@ -15,6 +15,10 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
+        FeatureUnavailableInRegion,
+        /// <summary>
+        ///
+        /// </summary>
         InvalidDataSource,
         /// <summary>
         ///
@@ -63,6 +67,7 @@ namespace Exa
             return value switch
             {
                 AgentErrorCode.ConcurrencyLimitReached => "CONCURRENCY_LIMIT_REACHED",
+                AgentErrorCode.FeatureUnavailableInRegion => "FEATURE_UNAVAILABLE_IN_REGION",
                 AgentErrorCode.InvalidDataSource => "INVALID_DATA_SOURCE",
                 AgentErrorCode.InvalidOutputSchema => "INVALID_OUTPUT_SCHEMA",
                 AgentErrorCode.InvalidRequest => "INVALID_REQUEST",
@@ -83,6 +88,7 @@ namespace Exa
             return value switch
             {
                 "CONCURRENCY_LIMIT_REACHED" => AgentErrorCode.ConcurrencyLimitReached,
+                "FEATURE_UNAVAILABLE_IN_REGION" => AgentErrorCode.FeatureUnavailableInRegion,
                 "INVALID_DATA_SOURCE" => AgentErrorCode.InvalidDataSource,
                 "INVALID_OUTPUT_SCHEMA" => AgentErrorCode.InvalidOutputSchema,
                 "INVALID_REQUEST" => AgentErrorCode.InvalidRequest,

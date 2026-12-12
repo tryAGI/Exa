@@ -36,6 +36,12 @@ namespace Exa
         public double? SearchTime { get; set; }
 
         /// <summary>
+        /// Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("decisions")]
+        public global::Exa.SearchDecisionsOutput? Decisions { get; set; }
+
+        /// <summary>
         /// Warnings about the request, such as a field that has no effect. Log them; do not pass them to a model. Omitted when there are none.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
@@ -82,6 +88,9 @@ namespace Exa
         /// <param name="searchTime">
         /// Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency.
         /// </param>
+        /// <param name="decisions">
+        /// Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set.
+        /// </param>
         /// <param name="warnings">
         /// Warnings about the request, such as a field that has no effect. Log them; do not pass them to a model. Omitted when there are none.
         /// </param>
@@ -96,6 +105,7 @@ namespace Exa
             string? requestId,
             global::Exa.CostDollarsOutput? costDollars,
             double? searchTime,
+            global::Exa.SearchDecisionsOutput? decisions,
             global::System.Collections.Generic.IList<global::Exa.SearchWarningOutput>? warnings,
             global::System.Collections.Generic.IList<global::Exa.SearchNoticeOutput>? notices)
         {
@@ -103,6 +113,7 @@ namespace Exa
             this.Results = results ?? throw new global::System.ArgumentNullException(nameof(results));
             this.CostDollars = costDollars;
             this.SearchTime = searchTime;
+            this.Decisions = decisions;
             this.Warnings = warnings;
             this.Notices = notices;
         }

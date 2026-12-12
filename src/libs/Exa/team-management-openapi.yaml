@@ -137,7 +137,7 @@ paths:
                       teamId:
                         type: string
                         format: uuid
-                        description: Team ID this key belongs to
+                        description: ID of the team the API key belongs to.
                       userId:
                         type: string
                         format: uuid
@@ -254,6 +254,12 @@ paths:
                             isOverBudget:
                               type: boolean
                               description: Whether the API key is currently over its budget
+                            teamId:
+                              type: string
+                              description: ID of the team the API key belongs to.
+                            teamName:
+                              type: string
+                              description: Name of the team the API key belongs to.
                             previousSecretExpiresAt:
                               type:
                                 - string
@@ -290,6 +296,10 @@ paths:
                           teamId:
                             type: string
                             format: uuid
+                            description: ID of the team the API key belongs to.
+                          teamName:
+                            type: string
+                            description: Name of the team the API key belongs to.
                           createdAt:
                             type: string
                             format: date-time
@@ -394,6 +404,10 @@ paths:
                       teamId:
                         type: string
                         format: uuid
+                        description: ID of the team the API key belongs to.
+                      teamName:
+                        type: string
+                        description: Name of the team the API key belongs to.
                       createdAt:
                         type: string
                         format: date-time
@@ -566,6 +580,7 @@ paths:
                       teamId:
                         type: string
                         format: uuid
+                        description: ID of the team the API key belongs to.
                       userId:
                         type: string
                         format: uuid
@@ -842,6 +857,7 @@ paths:
                         description: Whether the API key is currently over its budget
                       teamId:
                         type: string
+                        description: ID of the team the API key belongs to.
                       createdAt:
                         type: string
                         format: date-time
@@ -1116,7 +1132,10 @@ paths:
                   team_id:
                     type: string
                     format: uuid
-                    description: The team ID this key belongs to
+                    description: ID of the team the API key belongs to.
+                  team_name:
+                    type: string
+                    description: Name of the team the API key belongs to.
                   period:
                     type: object
                     properties:
@@ -1162,6 +1181,7 @@ paths:
                 api_key_id: "550e8400-e29b-41d4-a716-446655440000"
                 api_key_name: "Production API Key"
                 team_id: "660e8400-e29b-41d4-a716-446655440000"
+                team_name: "Research"
                 period:
                   start: "2025-01-01T00:00:00Z"
                   end: "2025-01-31T23:59:59Z"

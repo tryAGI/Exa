@@ -45,6 +45,18 @@ namespace Exa.TeamManagement
         public bool? IsOverBudget { get; set; }
 
         /// <summary>
+        /// ID of the team the API key belongs to.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("teamId")]
+        public string? TeamId { get; set; }
+
+        /// <summary>
+        /// Name of the team the API key belongs to.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("teamName")]
+        public string? TeamName { get; set; }
+
+        /// <summary>
         /// When the secret replaced by the last rotation stops working, or null if it no longer works.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("previousSecretExpiresAt")]
@@ -75,6 +87,12 @@ namespace Exa.TeamManagement
         /// <param name="isOverBudget">
         /// Whether the API key is currently over its budget
         /// </param>
+        /// <param name="teamId">
+        /// ID of the team the API key belongs to.
+        /// </param>
+        /// <param name="teamName">
+        /// Name of the team the API key belongs to.
+        /// </param>
         /// <param name="previousSecretExpiresAt">
         /// When the secret replaced by the last rotation stops working, or null if it no longer works.
         /// </param>
@@ -88,6 +106,8 @@ namespace Exa.TeamManagement
             int? rateLimit,
             int? budgetCents,
             bool? isOverBudget,
+            string? teamId,
+            string? teamName,
             global::System.DateTime? previousSecretExpiresAt)
         {
             this.Id = id;
@@ -96,6 +116,8 @@ namespace Exa.TeamManagement
             this.RateLimit = rateLimit;
             this.BudgetCents = budgetCents;
             this.IsOverBudget = isOverBudget;
+            this.TeamId = teamId;
+            this.TeamName = teamName;
             this.PreviousSecretExpiresAt = previousSecretExpiresAt;
         }
 

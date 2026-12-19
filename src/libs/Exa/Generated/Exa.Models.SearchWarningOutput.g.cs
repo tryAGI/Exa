@@ -9,7 +9,7 @@ namespace Exa
     public sealed partial class SearchWarningOutput
     {
         /// <summary>
-        /// Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. Codes are an open set: tolerate codes you do not recognize.<br/>
+        /// Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. `DECISIONS_UNAVAILABLE`: the decisions could not be made, every question is answered `refusal`, the results are unaffected, and a retry may answer. Codes are an open set: tolerate codes you do not recognize.<br/>
         /// Example: IGNORED_FIELD
         /// </summary>
         /// <example>IGNORED_FIELD</example>
@@ -43,7 +43,7 @@ namespace Exa
         /// Initializes a new instance of the <see cref="SearchWarningOutput" /> class.
         /// </summary>
         /// <param name="code">
-        /// Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. Codes are an open set: tolerate codes you do not recognize.<br/>
+        /// Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. `DECISIONS_UNAVAILABLE`: the decisions could not be made, every question is answered `refusal`, the results are unaffected, and a retry may answer. Codes are an open set: tolerate codes you do not recognize.<br/>
         /// Example: IGNORED_FIELD
         /// </param>
         /// <param name="path">

@@ -9,7 +9,7 @@ namespace Exa
     public sealed partial class SearchMonitorWebhookOutput
     {
         /// <summary>
-        /// The HTTPS URL to receive webhook events. Must not point to localhost or private IP ranges.
+        /// The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("url")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -31,7 +31,7 @@ namespace Exa
         /// Initializes a new instance of the <see cref="SearchMonitorWebhookOutput" /> class.
         /// </summary>
         /// <param name="url">
-        /// The HTTPS URL to receive webhook events. Must not point to localhost or private IP ranges.
+        /// The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected.
         /// </param>
         /// <param name="events">
         /// Which events to subscribe to. Defaults to all events if not specified.

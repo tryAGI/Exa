@@ -45,7 +45,7 @@ namespace Exa.TeamManagement
         public bool? IsOverBudget { get; set; }
 
         /// <summary>
-        ///
+        /// ID of the team the API key belongs to.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("teamId")]
         public global::System.Guid? TeamId { get; set; }
@@ -93,7 +93,9 @@ namespace Exa.TeamManagement
         /// <param name="isOverBudget">
         /// Whether the API key is currently over its budget
         /// </param>
-        /// <param name="teamId"></param>
+        /// <param name="teamId">
+        /// ID of the team the API key belongs to.
+        /// </param>
         /// <param name="userId"></param>
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>

@@ -18,9 +18,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetCreatedEvent? WebsetCreated { get; init; }
+        public global::Exa.WebsetCreatedEvent? WebsetCreated { get; init; }
 #else
-        public global::Exa.EventWebsetCreatedEvent? WebsetCreated { get; }
+        public global::Exa.WebsetCreatedEvent? WebsetCreated { get; }
 #endif
 
         /// <summary>
@@ -38,7 +38,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetCreatedEvent? value)
+            out global::Exa.WebsetCreatedEvent? value)
         {
             value = WebsetCreated;
             return IsWebsetCreated;
@@ -47,7 +47,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetCreatedEvent PickWebsetCreated() => WebsetCreated is { } value
+        public global::Exa.WebsetCreatedEvent PickWebsetCreated() => WebsetCreated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetCreated' but the value was {ToString()}.");
 
@@ -55,9 +55,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetDeletedEvent? WebsetDeleted { get; init; }
+        public global::Exa.WebsetDeletedEvent? WebsetDeleted { get; init; }
 #else
-        public global::Exa.EventWebsetDeletedEvent? WebsetDeleted { get; }
+        public global::Exa.WebsetDeletedEvent? WebsetDeleted { get; }
 #endif
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetDeletedEvent? value)
+            out global::Exa.WebsetDeletedEvent? value)
         {
             value = WebsetDeleted;
             return IsWebsetDeleted;
@@ -84,7 +84,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetDeletedEvent PickWebsetDeleted() => WebsetDeleted is { } value
+        public global::Exa.WebsetDeletedEvent PickWebsetDeleted() => WebsetDeleted is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetDeleted' but the value was {ToString()}.");
 
@@ -92,9 +92,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetIdleEvent? WebsetIdle { get; init; }
+        public global::Exa.WebsetIdleEvent? WebsetIdle { get; init; }
 #else
-        public global::Exa.EventWebsetIdleEvent? WebsetIdle { get; }
+        public global::Exa.WebsetIdleEvent? WebsetIdle { get; }
 #endif
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetIdleEvent? value)
+            out global::Exa.WebsetIdleEvent? value)
         {
             value = WebsetIdle;
             return IsWebsetIdle;
@@ -121,7 +121,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetIdleEvent PickWebsetIdle() => WebsetIdle is { } value
+        public global::Exa.WebsetIdleEvent PickWebsetIdle() => WebsetIdle is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetIdle' but the value was {ToString()}.");
 
@@ -129,9 +129,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetPausedEvent? WebsetPaused { get; init; }
+        public global::Exa.WebsetPausedEvent? WebsetPaused { get; init; }
 #else
-        public global::Exa.EventWebsetPausedEvent? WebsetPaused { get; }
+        public global::Exa.WebsetPausedEvent? WebsetPaused { get; }
 #endif
 
         /// <summary>
@@ -149,7 +149,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetPausedEvent? value)
+            out global::Exa.WebsetPausedEvent? value)
         {
             value = WebsetPaused;
             return IsWebsetPaused;
@@ -158,7 +158,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetPausedEvent PickWebsetPaused() => WebsetPaused is { } value
+        public global::Exa.WebsetPausedEvent PickWebsetPaused() => WebsetPaused is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetPaused' but the value was {ToString()}.");
 
@@ -166,9 +166,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetItemCreatedEvent? WebsetItemCreated { get; init; }
+        public global::Exa.WebsetItemCreatedEvent? WebsetItemCreated { get; init; }
 #else
-        public global::Exa.EventWebsetItemCreatedEvent? WebsetItemCreated { get; }
+        public global::Exa.WebsetItemCreatedEvent? WebsetItemCreated { get; }
 #endif
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetItemCreatedEvent? value)
+            out global::Exa.WebsetItemCreatedEvent? value)
         {
             value = WebsetItemCreated;
             return IsWebsetItemCreated;
@@ -195,7 +195,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetItemCreatedEvent PickWebsetItemCreated() => WebsetItemCreated is { } value
+        public global::Exa.WebsetItemCreatedEvent PickWebsetItemCreated() => WebsetItemCreated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetItemCreated' but the value was {ToString()}.");
 
@@ -203,9 +203,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetItemEnrichedEvent? WebsetItemEnriched { get; init; }
+        public global::Exa.WebsetItemEnrichedEvent? WebsetItemEnriched { get; init; }
 #else
-        public global::Exa.EventWebsetItemEnrichedEvent? WebsetItemEnriched { get; }
+        public global::Exa.WebsetItemEnrichedEvent? WebsetItemEnriched { get; }
 #endif
 
         /// <summary>
@@ -223,7 +223,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetItemEnrichedEvent? value)
+            out global::Exa.WebsetItemEnrichedEvent? value)
         {
             value = WebsetItemEnriched;
             return IsWebsetItemEnriched;
@@ -232,7 +232,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetItemEnrichedEvent PickWebsetItemEnriched() => WebsetItemEnriched is { } value
+        public global::Exa.WebsetItemEnrichedEvent PickWebsetItemEnriched() => WebsetItemEnriched is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetItemEnriched' but the value was {ToString()}.");
 
@@ -240,9 +240,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetSearchCreatedEvent? WebsetSearchCreated { get; init; }
+        public global::Exa.WebsetSearchCreatedEvent? WebsetSearchCreated { get; init; }
 #else
-        public global::Exa.EventWebsetSearchCreatedEvent? WebsetSearchCreated { get; }
+        public global::Exa.WebsetSearchCreatedEvent? WebsetSearchCreated { get; }
 #endif
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetSearchCreatedEvent? value)
+            out global::Exa.WebsetSearchCreatedEvent? value)
         {
             value = WebsetSearchCreated;
             return IsWebsetSearchCreated;
@@ -269,7 +269,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetSearchCreatedEvent PickWebsetSearchCreated() => WebsetSearchCreated is { } value
+        public global::Exa.WebsetSearchCreatedEvent PickWebsetSearchCreated() => WebsetSearchCreated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetSearchCreated' but the value was {ToString()}.");
 
@@ -277,9 +277,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetSearchUpdatedEvent? WebsetSearchUpdated { get; init; }
+        public global::Exa.WebsetSearchUpdatedEvent? WebsetSearchUpdated { get; init; }
 #else
-        public global::Exa.EventWebsetSearchUpdatedEvent? WebsetSearchUpdated { get; }
+        public global::Exa.WebsetSearchUpdatedEvent? WebsetSearchUpdated { get; }
 #endif
 
         /// <summary>
@@ -297,7 +297,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetSearchUpdatedEvent? value)
+            out global::Exa.WebsetSearchUpdatedEvent? value)
         {
             value = WebsetSearchUpdated;
             return IsWebsetSearchUpdated;
@@ -306,7 +306,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetSearchUpdatedEvent PickWebsetSearchUpdated() => WebsetSearchUpdated is { } value
+        public global::Exa.WebsetSearchUpdatedEvent PickWebsetSearchUpdated() => WebsetSearchUpdated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetSearchUpdated' but the value was {ToString()}.");
 
@@ -314,9 +314,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetSearchCanceledEvent? WebsetSearchCanceled { get; init; }
+        public global::Exa.WebsetSearchCanceledEvent? WebsetSearchCanceled { get; init; }
 #else
-        public global::Exa.EventWebsetSearchCanceledEvent? WebsetSearchCanceled { get; }
+        public global::Exa.WebsetSearchCanceledEvent? WebsetSearchCanceled { get; }
 #endif
 
         /// <summary>
@@ -334,7 +334,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetSearchCanceledEvent? value)
+            out global::Exa.WebsetSearchCanceledEvent? value)
         {
             value = WebsetSearchCanceled;
             return IsWebsetSearchCanceled;
@@ -343,7 +343,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetSearchCanceledEvent PickWebsetSearchCanceled() => WebsetSearchCanceled is { } value
+        public global::Exa.WebsetSearchCanceledEvent PickWebsetSearchCanceled() => WebsetSearchCanceled is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetSearchCanceled' but the value was {ToString()}.");
 
@@ -351,9 +351,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventWebsetSearchCompletedEvent? WebsetSearchCompleted { get; init; }
+        public global::Exa.WebsetSearchCompletedEvent? WebsetSearchCompleted { get; init; }
 #else
-        public global::Exa.EventWebsetSearchCompletedEvent? WebsetSearchCompleted { get; }
+        public global::Exa.WebsetSearchCompletedEvent? WebsetSearchCompleted { get; }
 #endif
 
         /// <summary>
@@ -371,7 +371,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventWebsetSearchCompletedEvent? value)
+            out global::Exa.WebsetSearchCompletedEvent? value)
         {
             value = WebsetSearchCompleted;
             return IsWebsetSearchCompleted;
@@ -380,7 +380,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventWebsetSearchCompletedEvent PickWebsetSearchCompleted() => WebsetSearchCompleted is { } value
+        public global::Exa.WebsetSearchCompletedEvent PickWebsetSearchCompleted() => WebsetSearchCompleted is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'WebsetSearchCompleted' but the value was {ToString()}.");
 
@@ -388,9 +388,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventImportCreatedEvent? ImportCreated { get; init; }
+        public global::Exa.ImportCreatedEvent? ImportCreated { get; init; }
 #else
-        public global::Exa.EventImportCreatedEvent? ImportCreated { get; }
+        public global::Exa.ImportCreatedEvent? ImportCreated { get; }
 #endif
 
         /// <summary>
@@ -408,7 +408,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventImportCreatedEvent? value)
+            out global::Exa.ImportCreatedEvent? value)
         {
             value = ImportCreated;
             return IsImportCreated;
@@ -417,7 +417,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventImportCreatedEvent PickImportCreated() => ImportCreated is { } value
+        public global::Exa.ImportCreatedEvent PickImportCreated() => ImportCreated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ImportCreated' but the value was {ToString()}.");
 
@@ -425,9 +425,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventImportCompletedEvent? ImportCompleted { get; init; }
+        public global::Exa.ImportCompletedEvent? ImportCompleted { get; init; }
 #else
-        public global::Exa.EventImportCompletedEvent? ImportCompleted { get; }
+        public global::Exa.ImportCompletedEvent? ImportCompleted { get; }
 #endif
 
         /// <summary>
@@ -445,7 +445,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventImportCompletedEvent? value)
+            out global::Exa.ImportCompletedEvent? value)
         {
             value = ImportCompleted;
             return IsImportCompleted;
@@ -454,7 +454,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventImportCompletedEvent PickImportCompleted() => ImportCompleted is { } value
+        public global::Exa.ImportCompletedEvent PickImportCompleted() => ImportCompleted is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ImportCompleted' but the value was {ToString()}.");
 
@@ -462,9 +462,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventMonitorCreatedEvent? MonitorCreated { get; init; }
+        public global::Exa.MonitorCreatedEvent? MonitorCreated { get; init; }
 #else
-        public global::Exa.EventMonitorCreatedEvent? MonitorCreated { get; }
+        public global::Exa.MonitorCreatedEvent? MonitorCreated { get; }
 #endif
 
         /// <summary>
@@ -482,7 +482,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventMonitorCreatedEvent? value)
+            out global::Exa.MonitorCreatedEvent? value)
         {
             value = MonitorCreated;
             return IsMonitorCreated;
@@ -491,7 +491,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventMonitorCreatedEvent PickMonitorCreated() => MonitorCreated is { } value
+        public global::Exa.MonitorCreatedEvent PickMonitorCreated() => MonitorCreated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'MonitorCreated' but the value was {ToString()}.");
 
@@ -499,9 +499,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventMonitorUpdatedEvent? MonitorUpdated { get; init; }
+        public global::Exa.MonitorUpdatedEvent? MonitorUpdated { get; init; }
 #else
-        public global::Exa.EventMonitorUpdatedEvent? MonitorUpdated { get; }
+        public global::Exa.MonitorUpdatedEvent? MonitorUpdated { get; }
 #endif
 
         /// <summary>
@@ -519,7 +519,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventMonitorUpdatedEvent? value)
+            out global::Exa.MonitorUpdatedEvent? value)
         {
             value = MonitorUpdated;
             return IsMonitorUpdated;
@@ -528,7 +528,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventMonitorUpdatedEvent PickMonitorUpdated() => MonitorUpdated is { } value
+        public global::Exa.MonitorUpdatedEvent PickMonitorUpdated() => MonitorUpdated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'MonitorUpdated' but the value was {ToString()}.");
 
@@ -536,9 +536,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventMonitorDeletedEvent? MonitorDeleted { get; init; }
+        public global::Exa.MonitorDeletedEvent? MonitorDeleted { get; init; }
 #else
-        public global::Exa.EventMonitorDeletedEvent? MonitorDeleted { get; }
+        public global::Exa.MonitorDeletedEvent? MonitorDeleted { get; }
 #endif
 
         /// <summary>
@@ -556,7 +556,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventMonitorDeletedEvent? value)
+            out global::Exa.MonitorDeletedEvent? value)
         {
             value = MonitorDeleted;
             return IsMonitorDeleted;
@@ -565,7 +565,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventMonitorDeletedEvent PickMonitorDeleted() => MonitorDeleted is { } value
+        public global::Exa.MonitorDeletedEvent PickMonitorDeleted() => MonitorDeleted is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'MonitorDeleted' but the value was {ToString()}.");
 
@@ -573,9 +573,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventMonitorRunCreatedEvent? MonitorRunCreated { get; init; }
+        public global::Exa.MonitorRunCreatedEvent? MonitorRunCreated { get; init; }
 #else
-        public global::Exa.EventMonitorRunCreatedEvent? MonitorRunCreated { get; }
+        public global::Exa.MonitorRunCreatedEvent? MonitorRunCreated { get; }
 #endif
 
         /// <summary>
@@ -593,7 +593,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventMonitorRunCreatedEvent? value)
+            out global::Exa.MonitorRunCreatedEvent? value)
         {
             value = MonitorRunCreated;
             return IsMonitorRunCreated;
@@ -602,7 +602,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventMonitorRunCreatedEvent PickMonitorRunCreated() => MonitorRunCreated is { } value
+        public global::Exa.MonitorRunCreatedEvent PickMonitorRunCreated() => MonitorRunCreated is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'MonitorRunCreated' but the value was {ToString()}.");
 
@@ -610,9 +610,9 @@ namespace Exa
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.EventMonitorRunCompletedEvent? MonitorRunCompleted { get; init; }
+        public global::Exa.MonitorRunCompletedEvent? MonitorRunCompleted { get; init; }
 #else
-        public global::Exa.EventMonitorRunCompletedEvent? MonitorRunCompleted { get; }
+        public global::Exa.MonitorRunCompletedEvent? MonitorRunCompleted { get; }
 #endif
 
         /// <summary>
@@ -630,7 +630,7 @@ namespace Exa
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Exa.EventMonitorRunCompletedEvent? value)
+            out global::Exa.MonitorRunCompletedEvent? value)
         {
             value = MonitorRunCompleted;
             return IsMonitorRunCompleted;
@@ -639,23 +639,23 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.EventMonitorRunCompletedEvent PickMonitorRunCompleted() => MonitorRunCompleted is { } value
+        public global::Exa.MonitorRunCompletedEvent PickMonitorRunCompleted() => MonitorRunCompleted is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'MonitorRunCompleted' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetCreatedEvent value) => new Event((global::Exa.EventWebsetCreatedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetCreatedEvent value) => new Event((global::Exa.WebsetCreatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetCreatedEvent?(Event @this) => @this.WebsetCreated;
+        public static implicit operator global::Exa.WebsetCreatedEvent?(Event @this) => @this.WebsetCreated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetCreatedEvent? value)
+        public Event(global::Exa.WebsetCreatedEvent? value)
         {
             WebsetCreated = value;
         }
@@ -663,22 +663,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetCreated(global::Exa.EventWebsetCreatedEvent? value) => new Event(value);
+        public static Event FromWebsetCreated(global::Exa.WebsetCreatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetDeletedEvent value) => new Event((global::Exa.EventWebsetDeletedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetDeletedEvent value) => new Event((global::Exa.WebsetDeletedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetDeletedEvent?(Event @this) => @this.WebsetDeleted;
+        public static implicit operator global::Exa.WebsetDeletedEvent?(Event @this) => @this.WebsetDeleted;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetDeletedEvent? value)
+        public Event(global::Exa.WebsetDeletedEvent? value)
         {
             WebsetDeleted = value;
         }
@@ -686,22 +686,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetDeleted(global::Exa.EventWebsetDeletedEvent? value) => new Event(value);
+        public static Event FromWebsetDeleted(global::Exa.WebsetDeletedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetIdleEvent value) => new Event((global::Exa.EventWebsetIdleEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetIdleEvent value) => new Event((global::Exa.WebsetIdleEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetIdleEvent?(Event @this) => @this.WebsetIdle;
+        public static implicit operator global::Exa.WebsetIdleEvent?(Event @this) => @this.WebsetIdle;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetIdleEvent? value)
+        public Event(global::Exa.WebsetIdleEvent? value)
         {
             WebsetIdle = value;
         }
@@ -709,22 +709,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetIdle(global::Exa.EventWebsetIdleEvent? value) => new Event(value);
+        public static Event FromWebsetIdle(global::Exa.WebsetIdleEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetPausedEvent value) => new Event((global::Exa.EventWebsetPausedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetPausedEvent value) => new Event((global::Exa.WebsetPausedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetPausedEvent?(Event @this) => @this.WebsetPaused;
+        public static implicit operator global::Exa.WebsetPausedEvent?(Event @this) => @this.WebsetPaused;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetPausedEvent? value)
+        public Event(global::Exa.WebsetPausedEvent? value)
         {
             WebsetPaused = value;
         }
@@ -732,22 +732,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetPaused(global::Exa.EventWebsetPausedEvent? value) => new Event(value);
+        public static Event FromWebsetPaused(global::Exa.WebsetPausedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetItemCreatedEvent value) => new Event((global::Exa.EventWebsetItemCreatedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetItemCreatedEvent value) => new Event((global::Exa.WebsetItemCreatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetItemCreatedEvent?(Event @this) => @this.WebsetItemCreated;
+        public static implicit operator global::Exa.WebsetItemCreatedEvent?(Event @this) => @this.WebsetItemCreated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetItemCreatedEvent? value)
+        public Event(global::Exa.WebsetItemCreatedEvent? value)
         {
             WebsetItemCreated = value;
         }
@@ -755,22 +755,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetItemCreated(global::Exa.EventWebsetItemCreatedEvent? value) => new Event(value);
+        public static Event FromWebsetItemCreated(global::Exa.WebsetItemCreatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetItemEnrichedEvent value) => new Event((global::Exa.EventWebsetItemEnrichedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetItemEnrichedEvent value) => new Event((global::Exa.WebsetItemEnrichedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetItemEnrichedEvent?(Event @this) => @this.WebsetItemEnriched;
+        public static implicit operator global::Exa.WebsetItemEnrichedEvent?(Event @this) => @this.WebsetItemEnriched;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetItemEnrichedEvent? value)
+        public Event(global::Exa.WebsetItemEnrichedEvent? value)
         {
             WebsetItemEnriched = value;
         }
@@ -778,22 +778,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetItemEnriched(global::Exa.EventWebsetItemEnrichedEvent? value) => new Event(value);
+        public static Event FromWebsetItemEnriched(global::Exa.WebsetItemEnrichedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetSearchCreatedEvent value) => new Event((global::Exa.EventWebsetSearchCreatedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetSearchCreatedEvent value) => new Event((global::Exa.WebsetSearchCreatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetSearchCreatedEvent?(Event @this) => @this.WebsetSearchCreated;
+        public static implicit operator global::Exa.WebsetSearchCreatedEvent?(Event @this) => @this.WebsetSearchCreated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetSearchCreatedEvent? value)
+        public Event(global::Exa.WebsetSearchCreatedEvent? value)
         {
             WebsetSearchCreated = value;
         }
@@ -801,22 +801,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetSearchCreated(global::Exa.EventWebsetSearchCreatedEvent? value) => new Event(value);
+        public static Event FromWebsetSearchCreated(global::Exa.WebsetSearchCreatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetSearchUpdatedEvent value) => new Event((global::Exa.EventWebsetSearchUpdatedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetSearchUpdatedEvent value) => new Event((global::Exa.WebsetSearchUpdatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetSearchUpdatedEvent?(Event @this) => @this.WebsetSearchUpdated;
+        public static implicit operator global::Exa.WebsetSearchUpdatedEvent?(Event @this) => @this.WebsetSearchUpdated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetSearchUpdatedEvent? value)
+        public Event(global::Exa.WebsetSearchUpdatedEvent? value)
         {
             WebsetSearchUpdated = value;
         }
@@ -824,22 +824,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetSearchUpdated(global::Exa.EventWebsetSearchUpdatedEvent? value) => new Event(value);
+        public static Event FromWebsetSearchUpdated(global::Exa.WebsetSearchUpdatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetSearchCanceledEvent value) => new Event((global::Exa.EventWebsetSearchCanceledEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetSearchCanceledEvent value) => new Event((global::Exa.WebsetSearchCanceledEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetSearchCanceledEvent?(Event @this) => @this.WebsetSearchCanceled;
+        public static implicit operator global::Exa.WebsetSearchCanceledEvent?(Event @this) => @this.WebsetSearchCanceled;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetSearchCanceledEvent? value)
+        public Event(global::Exa.WebsetSearchCanceledEvent? value)
         {
             WebsetSearchCanceled = value;
         }
@@ -847,22 +847,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetSearchCanceled(global::Exa.EventWebsetSearchCanceledEvent? value) => new Event(value);
+        public static Event FromWebsetSearchCanceled(global::Exa.WebsetSearchCanceledEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventWebsetSearchCompletedEvent value) => new Event((global::Exa.EventWebsetSearchCompletedEvent?)value);
+        public static implicit operator Event(global::Exa.WebsetSearchCompletedEvent value) => new Event((global::Exa.WebsetSearchCompletedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventWebsetSearchCompletedEvent?(Event @this) => @this.WebsetSearchCompleted;
+        public static implicit operator global::Exa.WebsetSearchCompletedEvent?(Event @this) => @this.WebsetSearchCompleted;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventWebsetSearchCompletedEvent? value)
+        public Event(global::Exa.WebsetSearchCompletedEvent? value)
         {
             WebsetSearchCompleted = value;
         }
@@ -870,22 +870,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromWebsetSearchCompleted(global::Exa.EventWebsetSearchCompletedEvent? value) => new Event(value);
+        public static Event FromWebsetSearchCompleted(global::Exa.WebsetSearchCompletedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventImportCreatedEvent value) => new Event((global::Exa.EventImportCreatedEvent?)value);
+        public static implicit operator Event(global::Exa.ImportCreatedEvent value) => new Event((global::Exa.ImportCreatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventImportCreatedEvent?(Event @this) => @this.ImportCreated;
+        public static implicit operator global::Exa.ImportCreatedEvent?(Event @this) => @this.ImportCreated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventImportCreatedEvent? value)
+        public Event(global::Exa.ImportCreatedEvent? value)
         {
             ImportCreated = value;
         }
@@ -893,22 +893,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromImportCreated(global::Exa.EventImportCreatedEvent? value) => new Event(value);
+        public static Event FromImportCreated(global::Exa.ImportCreatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventImportCompletedEvent value) => new Event((global::Exa.EventImportCompletedEvent?)value);
+        public static implicit operator Event(global::Exa.ImportCompletedEvent value) => new Event((global::Exa.ImportCompletedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventImportCompletedEvent?(Event @this) => @this.ImportCompleted;
+        public static implicit operator global::Exa.ImportCompletedEvent?(Event @this) => @this.ImportCompleted;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventImportCompletedEvent? value)
+        public Event(global::Exa.ImportCompletedEvent? value)
         {
             ImportCompleted = value;
         }
@@ -916,22 +916,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromImportCompleted(global::Exa.EventImportCompletedEvent? value) => new Event(value);
+        public static Event FromImportCompleted(global::Exa.ImportCompletedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventMonitorCreatedEvent value) => new Event((global::Exa.EventMonitorCreatedEvent?)value);
+        public static implicit operator Event(global::Exa.MonitorCreatedEvent value) => new Event((global::Exa.MonitorCreatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventMonitorCreatedEvent?(Event @this) => @this.MonitorCreated;
+        public static implicit operator global::Exa.MonitorCreatedEvent?(Event @this) => @this.MonitorCreated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventMonitorCreatedEvent? value)
+        public Event(global::Exa.MonitorCreatedEvent? value)
         {
             MonitorCreated = value;
         }
@@ -939,22 +939,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromMonitorCreated(global::Exa.EventMonitorCreatedEvent? value) => new Event(value);
+        public static Event FromMonitorCreated(global::Exa.MonitorCreatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventMonitorUpdatedEvent value) => new Event((global::Exa.EventMonitorUpdatedEvent?)value);
+        public static implicit operator Event(global::Exa.MonitorUpdatedEvent value) => new Event((global::Exa.MonitorUpdatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventMonitorUpdatedEvent?(Event @this) => @this.MonitorUpdated;
+        public static implicit operator global::Exa.MonitorUpdatedEvent?(Event @this) => @this.MonitorUpdated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventMonitorUpdatedEvent? value)
+        public Event(global::Exa.MonitorUpdatedEvent? value)
         {
             MonitorUpdated = value;
         }
@@ -962,22 +962,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromMonitorUpdated(global::Exa.EventMonitorUpdatedEvent? value) => new Event(value);
+        public static Event FromMonitorUpdated(global::Exa.MonitorUpdatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventMonitorDeletedEvent value) => new Event((global::Exa.EventMonitorDeletedEvent?)value);
+        public static implicit operator Event(global::Exa.MonitorDeletedEvent value) => new Event((global::Exa.MonitorDeletedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventMonitorDeletedEvent?(Event @this) => @this.MonitorDeleted;
+        public static implicit operator global::Exa.MonitorDeletedEvent?(Event @this) => @this.MonitorDeleted;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventMonitorDeletedEvent? value)
+        public Event(global::Exa.MonitorDeletedEvent? value)
         {
             MonitorDeleted = value;
         }
@@ -985,22 +985,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromMonitorDeleted(global::Exa.EventMonitorDeletedEvent? value) => new Event(value);
+        public static Event FromMonitorDeleted(global::Exa.MonitorDeletedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventMonitorRunCreatedEvent value) => new Event((global::Exa.EventMonitorRunCreatedEvent?)value);
+        public static implicit operator Event(global::Exa.MonitorRunCreatedEvent value) => new Event((global::Exa.MonitorRunCreatedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventMonitorRunCreatedEvent?(Event @this) => @this.MonitorRunCreated;
+        public static implicit operator global::Exa.MonitorRunCreatedEvent?(Event @this) => @this.MonitorRunCreated;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventMonitorRunCreatedEvent? value)
+        public Event(global::Exa.MonitorRunCreatedEvent? value)
         {
             MonitorRunCreated = value;
         }
@@ -1008,22 +1008,22 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromMonitorRunCreated(global::Exa.EventMonitorRunCreatedEvent? value) => new Event(value);
+        public static Event FromMonitorRunCreated(global::Exa.MonitorRunCreatedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator Event(global::Exa.EventMonitorRunCompletedEvent value) => new Event((global::Exa.EventMonitorRunCompletedEvent?)value);
+        public static implicit operator Event(global::Exa.MonitorRunCompletedEvent value) => new Event((global::Exa.MonitorRunCompletedEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.EventMonitorRunCompletedEvent?(Event @this) => @this.MonitorRunCompleted;
+        public static implicit operator global::Exa.MonitorRunCompletedEvent?(Event @this) => @this.MonitorRunCompleted;
 
         /// <summary>
         ///
         /// </summary>
-        public Event(global::Exa.EventMonitorRunCompletedEvent? value)
+        public Event(global::Exa.MonitorRunCompletedEvent? value)
         {
             MonitorRunCompleted = value;
         }
@@ -1031,30 +1031,30 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static Event FromMonitorRunCompleted(global::Exa.EventMonitorRunCompletedEvent? value) => new Event(value);
+        public static Event FromMonitorRunCompleted(global::Exa.MonitorRunCompletedEvent? value) => new Event(value);
 
         /// <summary>
         ///
         /// </summary>
         public Event(
             global::Exa.EventDiscriminatorType? type,
-            global::Exa.EventWebsetCreatedEvent? websetCreated,
-            global::Exa.EventWebsetDeletedEvent? websetDeleted,
-            global::Exa.EventWebsetIdleEvent? websetIdle,
-            global::Exa.EventWebsetPausedEvent? websetPaused,
-            global::Exa.EventWebsetItemCreatedEvent? websetItemCreated,
-            global::Exa.EventWebsetItemEnrichedEvent? websetItemEnriched,
-            global::Exa.EventWebsetSearchCreatedEvent? websetSearchCreated,
-            global::Exa.EventWebsetSearchUpdatedEvent? websetSearchUpdated,
-            global::Exa.EventWebsetSearchCanceledEvent? websetSearchCanceled,
-            global::Exa.EventWebsetSearchCompletedEvent? websetSearchCompleted,
-            global::Exa.EventImportCreatedEvent? importCreated,
-            global::Exa.EventImportCompletedEvent? importCompleted,
-            global::Exa.EventMonitorCreatedEvent? monitorCreated,
-            global::Exa.EventMonitorUpdatedEvent? monitorUpdated,
-            global::Exa.EventMonitorDeletedEvent? monitorDeleted,
-            global::Exa.EventMonitorRunCreatedEvent? monitorRunCreated,
-            global::Exa.EventMonitorRunCompletedEvent? monitorRunCompleted
+            global::Exa.WebsetCreatedEvent? websetCreated,
+            global::Exa.WebsetDeletedEvent? websetDeleted,
+            global::Exa.WebsetIdleEvent? websetIdle,
+            global::Exa.WebsetPausedEvent? websetPaused,
+            global::Exa.WebsetItemCreatedEvent? websetItemCreated,
+            global::Exa.WebsetItemEnrichedEvent? websetItemEnriched,
+            global::Exa.WebsetSearchCreatedEvent? websetSearchCreated,
+            global::Exa.WebsetSearchUpdatedEvent? websetSearchUpdated,
+            global::Exa.WebsetSearchCanceledEvent? websetSearchCanceled,
+            global::Exa.WebsetSearchCompletedEvent? websetSearchCompleted,
+            global::Exa.ImportCreatedEvent? importCreated,
+            global::Exa.ImportCompletedEvent? importCompleted,
+            global::Exa.MonitorCreatedEvent? monitorCreated,
+            global::Exa.MonitorUpdatedEvent? monitorUpdated,
+            global::Exa.MonitorDeletedEvent? monitorDeleted,
+            global::Exa.MonitorRunCreatedEvent? monitorRunCreated,
+            global::Exa.MonitorRunCompletedEvent? monitorRunCompleted
             )
         {
             Type = type;
@@ -1136,23 +1136,23 @@ namespace Exa
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::Exa.EventWebsetCreatedEvent, TResult>? websetCreated = null,
-            global::System.Func<global::Exa.EventWebsetDeletedEvent, TResult>? websetDeleted = null,
-            global::System.Func<global::Exa.EventWebsetIdleEvent, TResult>? websetIdle = null,
-            global::System.Func<global::Exa.EventWebsetPausedEvent, TResult>? websetPaused = null,
-            global::System.Func<global::Exa.EventWebsetItemCreatedEvent, TResult>? websetItemCreated = null,
-            global::System.Func<global::Exa.EventWebsetItemEnrichedEvent, TResult>? websetItemEnriched = null,
-            global::System.Func<global::Exa.EventWebsetSearchCreatedEvent, TResult>? websetSearchCreated = null,
-            global::System.Func<global::Exa.EventWebsetSearchUpdatedEvent, TResult>? websetSearchUpdated = null,
-            global::System.Func<global::Exa.EventWebsetSearchCanceledEvent, TResult>? websetSearchCanceled = null,
-            global::System.Func<global::Exa.EventWebsetSearchCompletedEvent, TResult>? websetSearchCompleted = null,
-            global::System.Func<global::Exa.EventImportCreatedEvent, TResult>? importCreated = null,
-            global::System.Func<global::Exa.EventImportCompletedEvent, TResult>? importCompleted = null,
-            global::System.Func<global::Exa.EventMonitorCreatedEvent, TResult>? monitorCreated = null,
-            global::System.Func<global::Exa.EventMonitorUpdatedEvent, TResult>? monitorUpdated = null,
-            global::System.Func<global::Exa.EventMonitorDeletedEvent, TResult>? monitorDeleted = null,
-            global::System.Func<global::Exa.EventMonitorRunCreatedEvent, TResult>? monitorRunCreated = null,
-            global::System.Func<global::Exa.EventMonitorRunCompletedEvent, TResult>? monitorRunCompleted = null,
+            global::System.Func<global::Exa.WebsetCreatedEvent, TResult>? websetCreated = null,
+            global::System.Func<global::Exa.WebsetDeletedEvent, TResult>? websetDeleted = null,
+            global::System.Func<global::Exa.WebsetIdleEvent, TResult>? websetIdle = null,
+            global::System.Func<global::Exa.WebsetPausedEvent, TResult>? websetPaused = null,
+            global::System.Func<global::Exa.WebsetItemCreatedEvent, TResult>? websetItemCreated = null,
+            global::System.Func<global::Exa.WebsetItemEnrichedEvent, TResult>? websetItemEnriched = null,
+            global::System.Func<global::Exa.WebsetSearchCreatedEvent, TResult>? websetSearchCreated = null,
+            global::System.Func<global::Exa.WebsetSearchUpdatedEvent, TResult>? websetSearchUpdated = null,
+            global::System.Func<global::Exa.WebsetSearchCanceledEvent, TResult>? websetSearchCanceled = null,
+            global::System.Func<global::Exa.WebsetSearchCompletedEvent, TResult>? websetSearchCompleted = null,
+            global::System.Func<global::Exa.ImportCreatedEvent, TResult>? importCreated = null,
+            global::System.Func<global::Exa.ImportCompletedEvent, TResult>? importCompleted = null,
+            global::System.Func<global::Exa.MonitorCreatedEvent, TResult>? monitorCreated = null,
+            global::System.Func<global::Exa.MonitorUpdatedEvent, TResult>? monitorUpdated = null,
+            global::System.Func<global::Exa.MonitorDeletedEvent, TResult>? monitorDeleted = null,
+            global::System.Func<global::Exa.MonitorRunCreatedEvent, TResult>? monitorRunCreated = null,
+            global::System.Func<global::Exa.MonitorRunCompletedEvent, TResult>? monitorRunCompleted = null,
             bool validate = true)
         {
             if (validate)
@@ -1236,39 +1236,39 @@ namespace Exa
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::Exa.EventWebsetCreatedEvent>? websetCreated = null,
+            global::System.Action<global::Exa.WebsetCreatedEvent>? websetCreated = null,
 
-            global::System.Action<global::Exa.EventWebsetDeletedEvent>? websetDeleted = null,
+            global::System.Action<global::Exa.WebsetDeletedEvent>? websetDeleted = null,
 
-            global::System.Action<global::Exa.EventWebsetIdleEvent>? websetIdle = null,
+            global::System.Action<global::Exa.WebsetIdleEvent>? websetIdle = null,
 
-            global::System.Action<global::Exa.EventWebsetPausedEvent>? websetPaused = null,
+            global::System.Action<global::Exa.WebsetPausedEvent>? websetPaused = null,
 
-            global::System.Action<global::Exa.EventWebsetItemCreatedEvent>? websetItemCreated = null,
+            global::System.Action<global::Exa.WebsetItemCreatedEvent>? websetItemCreated = null,
 
-            global::System.Action<global::Exa.EventWebsetItemEnrichedEvent>? websetItemEnriched = null,
+            global::System.Action<global::Exa.WebsetItemEnrichedEvent>? websetItemEnriched = null,
 
-            global::System.Action<global::Exa.EventWebsetSearchCreatedEvent>? websetSearchCreated = null,
+            global::System.Action<global::Exa.WebsetSearchCreatedEvent>? websetSearchCreated = null,
 
-            global::System.Action<global::Exa.EventWebsetSearchUpdatedEvent>? websetSearchUpdated = null,
+            global::System.Action<global::Exa.WebsetSearchUpdatedEvent>? websetSearchUpdated = null,
 
-            global::System.Action<global::Exa.EventWebsetSearchCanceledEvent>? websetSearchCanceled = null,
+            global::System.Action<global::Exa.WebsetSearchCanceledEvent>? websetSearchCanceled = null,
 
-            global::System.Action<global::Exa.EventWebsetSearchCompletedEvent>? websetSearchCompleted = null,
+            global::System.Action<global::Exa.WebsetSearchCompletedEvent>? websetSearchCompleted = null,
 
-            global::System.Action<global::Exa.EventImportCreatedEvent>? importCreated = null,
+            global::System.Action<global::Exa.ImportCreatedEvent>? importCreated = null,
 
-            global::System.Action<global::Exa.EventImportCompletedEvent>? importCompleted = null,
+            global::System.Action<global::Exa.ImportCompletedEvent>? importCompleted = null,
 
-            global::System.Action<global::Exa.EventMonitorCreatedEvent>? monitorCreated = null,
+            global::System.Action<global::Exa.MonitorCreatedEvent>? monitorCreated = null,
 
-            global::System.Action<global::Exa.EventMonitorUpdatedEvent>? monitorUpdated = null,
+            global::System.Action<global::Exa.MonitorUpdatedEvent>? monitorUpdated = null,
 
-            global::System.Action<global::Exa.EventMonitorDeletedEvent>? monitorDeleted = null,
+            global::System.Action<global::Exa.MonitorDeletedEvent>? monitorDeleted = null,
 
-            global::System.Action<global::Exa.EventMonitorRunCreatedEvent>? monitorRunCreated = null,
+            global::System.Action<global::Exa.MonitorRunCreatedEvent>? monitorRunCreated = null,
 
-            global::System.Action<global::Exa.EventMonitorRunCompletedEvent>? monitorRunCompleted = null,
+            global::System.Action<global::Exa.MonitorRunCompletedEvent>? monitorRunCompleted = null,
             bool validate = true)
         {
             if (validate)
@@ -1350,23 +1350,23 @@ namespace Exa
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::Exa.EventWebsetCreatedEvent>? websetCreated = null,
-            global::System.Action<global::Exa.EventWebsetDeletedEvent>? websetDeleted = null,
-            global::System.Action<global::Exa.EventWebsetIdleEvent>? websetIdle = null,
-            global::System.Action<global::Exa.EventWebsetPausedEvent>? websetPaused = null,
-            global::System.Action<global::Exa.EventWebsetItemCreatedEvent>? websetItemCreated = null,
-            global::System.Action<global::Exa.EventWebsetItemEnrichedEvent>? websetItemEnriched = null,
-            global::System.Action<global::Exa.EventWebsetSearchCreatedEvent>? websetSearchCreated = null,
-            global::System.Action<global::Exa.EventWebsetSearchUpdatedEvent>? websetSearchUpdated = null,
-            global::System.Action<global::Exa.EventWebsetSearchCanceledEvent>? websetSearchCanceled = null,
-            global::System.Action<global::Exa.EventWebsetSearchCompletedEvent>? websetSearchCompleted = null,
-            global::System.Action<global::Exa.EventImportCreatedEvent>? importCreated = null,
-            global::System.Action<global::Exa.EventImportCompletedEvent>? importCompleted = null,
-            global::System.Action<global::Exa.EventMonitorCreatedEvent>? monitorCreated = null,
-            global::System.Action<global::Exa.EventMonitorUpdatedEvent>? monitorUpdated = null,
-            global::System.Action<global::Exa.EventMonitorDeletedEvent>? monitorDeleted = null,
-            global::System.Action<global::Exa.EventMonitorRunCreatedEvent>? monitorRunCreated = null,
-            global::System.Action<global::Exa.EventMonitorRunCompletedEvent>? monitorRunCompleted = null,
+            global::System.Action<global::Exa.WebsetCreatedEvent>? websetCreated = null,
+            global::System.Action<global::Exa.WebsetDeletedEvent>? websetDeleted = null,
+            global::System.Action<global::Exa.WebsetIdleEvent>? websetIdle = null,
+            global::System.Action<global::Exa.WebsetPausedEvent>? websetPaused = null,
+            global::System.Action<global::Exa.WebsetItemCreatedEvent>? websetItemCreated = null,
+            global::System.Action<global::Exa.WebsetItemEnrichedEvent>? websetItemEnriched = null,
+            global::System.Action<global::Exa.WebsetSearchCreatedEvent>? websetSearchCreated = null,
+            global::System.Action<global::Exa.WebsetSearchUpdatedEvent>? websetSearchUpdated = null,
+            global::System.Action<global::Exa.WebsetSearchCanceledEvent>? websetSearchCanceled = null,
+            global::System.Action<global::Exa.WebsetSearchCompletedEvent>? websetSearchCompleted = null,
+            global::System.Action<global::Exa.ImportCreatedEvent>? importCreated = null,
+            global::System.Action<global::Exa.ImportCompletedEvent>? importCompleted = null,
+            global::System.Action<global::Exa.MonitorCreatedEvent>? monitorCreated = null,
+            global::System.Action<global::Exa.MonitorUpdatedEvent>? monitorUpdated = null,
+            global::System.Action<global::Exa.MonitorDeletedEvent>? monitorDeleted = null,
+            global::System.Action<global::Exa.MonitorRunCreatedEvent>? monitorRunCreated = null,
+            global::System.Action<global::Exa.MonitorRunCompletedEvent>? monitorRunCompleted = null,
             bool validate = true)
         {
             if (validate)
@@ -1452,39 +1452,39 @@ namespace Exa
             var fields = new object?[]
             {
                 WebsetCreated,
-                typeof(global::Exa.EventWebsetCreatedEvent),
+                typeof(global::Exa.WebsetCreatedEvent),
                 WebsetDeleted,
-                typeof(global::Exa.EventWebsetDeletedEvent),
+                typeof(global::Exa.WebsetDeletedEvent),
                 WebsetIdle,
-                typeof(global::Exa.EventWebsetIdleEvent),
+                typeof(global::Exa.WebsetIdleEvent),
                 WebsetPaused,
-                typeof(global::Exa.EventWebsetPausedEvent),
+                typeof(global::Exa.WebsetPausedEvent),
                 WebsetItemCreated,
-                typeof(global::Exa.EventWebsetItemCreatedEvent),
+                typeof(global::Exa.WebsetItemCreatedEvent),
                 WebsetItemEnriched,
-                typeof(global::Exa.EventWebsetItemEnrichedEvent),
+                typeof(global::Exa.WebsetItemEnrichedEvent),
                 WebsetSearchCreated,
-                typeof(global::Exa.EventWebsetSearchCreatedEvent),
+                typeof(global::Exa.WebsetSearchCreatedEvent),
                 WebsetSearchUpdated,
-                typeof(global::Exa.EventWebsetSearchUpdatedEvent),
+                typeof(global::Exa.WebsetSearchUpdatedEvent),
                 WebsetSearchCanceled,
-                typeof(global::Exa.EventWebsetSearchCanceledEvent),
+                typeof(global::Exa.WebsetSearchCanceledEvent),
                 WebsetSearchCompleted,
-                typeof(global::Exa.EventWebsetSearchCompletedEvent),
+                typeof(global::Exa.WebsetSearchCompletedEvent),
                 ImportCreated,
-                typeof(global::Exa.EventImportCreatedEvent),
+                typeof(global::Exa.ImportCreatedEvent),
                 ImportCompleted,
-                typeof(global::Exa.EventImportCompletedEvent),
+                typeof(global::Exa.ImportCompletedEvent),
                 MonitorCreated,
-                typeof(global::Exa.EventMonitorCreatedEvent),
+                typeof(global::Exa.MonitorCreatedEvent),
                 MonitorUpdated,
-                typeof(global::Exa.EventMonitorUpdatedEvent),
+                typeof(global::Exa.MonitorUpdatedEvent),
                 MonitorDeleted,
-                typeof(global::Exa.EventMonitorDeletedEvent),
+                typeof(global::Exa.MonitorDeletedEvent),
                 MonitorRunCreated,
-                typeof(global::Exa.EventMonitorRunCreatedEvent),
+                typeof(global::Exa.MonitorRunCreatedEvent),
                 MonitorRunCompleted,
-                typeof(global::Exa.EventMonitorRunCompletedEvent),
+                typeof(global::Exa.MonitorRunCompletedEvent),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -1501,23 +1501,23 @@ namespace Exa
         public bool Equals(Event other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetCreatedEvent?>.Default.Equals(WebsetCreated, other.WebsetCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetDeletedEvent?>.Default.Equals(WebsetDeleted, other.WebsetDeleted) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetIdleEvent?>.Default.Equals(WebsetIdle, other.WebsetIdle) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetPausedEvent?>.Default.Equals(WebsetPaused, other.WebsetPaused) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetItemCreatedEvent?>.Default.Equals(WebsetItemCreated, other.WebsetItemCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetItemEnrichedEvent?>.Default.Equals(WebsetItemEnriched, other.WebsetItemEnriched) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetSearchCreatedEvent?>.Default.Equals(WebsetSearchCreated, other.WebsetSearchCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetSearchUpdatedEvent?>.Default.Equals(WebsetSearchUpdated, other.WebsetSearchUpdated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetSearchCanceledEvent?>.Default.Equals(WebsetSearchCanceled, other.WebsetSearchCanceled) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventWebsetSearchCompletedEvent?>.Default.Equals(WebsetSearchCompleted, other.WebsetSearchCompleted) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventImportCreatedEvent?>.Default.Equals(ImportCreated, other.ImportCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventImportCompletedEvent?>.Default.Equals(ImportCompleted, other.ImportCompleted) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventMonitorCreatedEvent?>.Default.Equals(MonitorCreated, other.MonitorCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventMonitorUpdatedEvent?>.Default.Equals(MonitorUpdated, other.MonitorUpdated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventMonitorDeletedEvent?>.Default.Equals(MonitorDeleted, other.MonitorDeleted) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventMonitorRunCreatedEvent?>.Default.Equals(MonitorRunCreated, other.MonitorRunCreated) &&
-                global::System.Collections.Generic.EqualityComparer<global::Exa.EventMonitorRunCompletedEvent?>.Default.Equals(MonitorRunCompleted, other.MonitorRunCompleted)
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetCreatedEvent?>.Default.Equals(WebsetCreated, other.WebsetCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetDeletedEvent?>.Default.Equals(WebsetDeleted, other.WebsetDeleted) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetIdleEvent?>.Default.Equals(WebsetIdle, other.WebsetIdle) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetPausedEvent?>.Default.Equals(WebsetPaused, other.WebsetPaused) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetItemCreatedEvent?>.Default.Equals(WebsetItemCreated, other.WebsetItemCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetItemEnrichedEvent?>.Default.Equals(WebsetItemEnriched, other.WebsetItemEnriched) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetSearchCreatedEvent?>.Default.Equals(WebsetSearchCreated, other.WebsetSearchCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetSearchUpdatedEvent?>.Default.Equals(WebsetSearchUpdated, other.WebsetSearchUpdated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetSearchCanceledEvent?>.Default.Equals(WebsetSearchCanceled, other.WebsetSearchCanceled) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.WebsetSearchCompletedEvent?>.Default.Equals(WebsetSearchCompleted, other.WebsetSearchCompleted) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.ImportCreatedEvent?>.Default.Equals(ImportCreated, other.ImportCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.ImportCompletedEvent?>.Default.Equals(ImportCompleted, other.ImportCompleted) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.MonitorCreatedEvent?>.Default.Equals(MonitorCreated, other.MonitorCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.MonitorUpdatedEvent?>.Default.Equals(MonitorUpdated, other.MonitorUpdated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.MonitorDeletedEvent?>.Default.Equals(MonitorDeleted, other.MonitorDeleted) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.MonitorRunCreatedEvent?>.Default.Equals(MonitorRunCreated, other.MonitorRunCreated) &&
+                global::System.Collections.Generic.EqualityComparer<global::Exa.MonitorRunCompletedEvent?>.Default.Equals(MonitorRunCompleted, other.MonitorRunCompleted)
                 ;
         }
 

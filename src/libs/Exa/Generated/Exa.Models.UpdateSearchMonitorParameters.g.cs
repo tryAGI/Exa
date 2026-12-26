@@ -9,6 +9,18 @@ namespace Exa
     public sealed partial class UpdateSearchMonitorParameters
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("type")]
+        public object? Type { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("url")]
+        public object? Url { get; set; }
+
+        /// <summary>
         /// Update the monitor name
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -52,6 +64,18 @@ namespace Exa
         public global::Exa.UpdateSearchMonitorParametersWebhook? Webhook { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("urls")]
+        public object? Urls { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("instructions")]
+        public object? Instructions { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -60,6 +84,8 @@ namespace Exa
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateSearchMonitorParameters" /> class.
         /// </summary>
+        /// <param name="type"></param>
+        /// <param name="url"></param>
         /// <param name="name">
         /// Update the monitor name
         /// </param>
@@ -81,18 +107,26 @@ namespace Exa
         /// <param name="webhook">
         /// Partial webhook params to merge. All fields are optional for updates.
         /// </param>
+        /// <param name="urls"></param>
+        /// <param name="instructions"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdateSearchMonitorParameters(
+            object? type,
+            object? url,
             string? name,
             global::Exa.UpdateSearchMonitorParametersStatus? status,
             global::Exa.UpdateSearchMonitorParametersSearch? search,
             global::Exa.UpdateSearchMonitorParametersTrigger? trigger,
             global::Exa.SearchMonitorOutputSchemaVariant1? outputSchema,
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
-            global::Exa.UpdateSearchMonitorParametersWebhook? webhook)
+            global::Exa.UpdateSearchMonitorParametersWebhook? webhook,
+            object? urls,
+            object? instructions)
         {
+            this.Type = type;
+            this.Url = url;
             this.Name = name;
             this.Status = status;
             this.Search = search;
@@ -100,6 +134,8 @@ namespace Exa
             this.OutputSchema = outputSchema;
             this.Metadata = metadata;
             this.Webhook = webhook;
+            this.Urls = urls;
+            this.Instructions = instructions;
         }
 
         /// <summary>

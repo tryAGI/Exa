@@ -21,123 +21,123 @@ namespace Exa.JsonConverters
                             throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventDiscriminator)}");
             var discriminator = global::System.Text.Json.JsonSerializer.Deserialize(ref readerCopy, discriminatorTypeInfo);
 
-            global::Exa.EventWebsetCreatedEvent? websetCreated = default;
+            global::Exa.WebsetCreatedEvent? websetCreated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetCreatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetCreatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetCreatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetCreatedEvent)}");
                 websetCreated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetDeletedEvent? websetDeleted = default;
+            global::Exa.WebsetDeletedEvent? websetDeleted = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetDeleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetDeletedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetDeletedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetDeletedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetDeletedEvent)}");
                 websetDeleted = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetIdleEvent? websetIdle = default;
+            global::Exa.WebsetIdleEvent? websetIdle = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetIdle)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetIdleEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetIdleEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetIdleEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetIdleEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetIdleEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetIdleEvent)}");
                 websetIdle = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetPausedEvent? websetPaused = default;
+            global::Exa.WebsetPausedEvent? websetPaused = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetPaused)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetPausedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetPausedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetPausedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetPausedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetPausedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetPausedEvent)}");
                 websetPaused = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetItemCreatedEvent? websetItemCreated = default;
+            global::Exa.WebsetItemCreatedEvent? websetItemCreated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetItemCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetItemCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetItemCreatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetItemCreatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetItemCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetItemCreatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetItemCreatedEvent)}");
                 websetItemCreated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetItemEnrichedEvent? websetItemEnriched = default;
+            global::Exa.WebsetItemEnrichedEvent? websetItemEnriched = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetItemEnriched)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetItemEnrichedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetItemEnrichedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetItemEnrichedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetItemEnrichedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetItemEnrichedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetItemEnrichedEvent)}");
                 websetItemEnriched = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetSearchCreatedEvent? websetSearchCreated = default;
+            global::Exa.WebsetSearchCreatedEvent? websetSearchCreated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetSearchCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchCreatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetSearchCreatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchCreatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetSearchCreatedEvent)}");
                 websetSearchCreated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetSearchUpdatedEvent? websetSearchUpdated = default;
+            global::Exa.WebsetSearchUpdatedEvent? websetSearchUpdated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetSearchUpdated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchUpdatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetSearchUpdatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchUpdatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetSearchUpdatedEvent)}");
                 websetSearchUpdated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetSearchCanceledEvent? websetSearchCanceled = default;
+            global::Exa.WebsetSearchCanceledEvent? websetSearchCanceled = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetSearchCanceled)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchCanceledEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchCanceledEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetSearchCanceledEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchCanceledEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchCanceledEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetSearchCanceledEvent)}");
                 websetSearchCanceled = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventWebsetSearchCompletedEvent? websetSearchCompleted = default;
+            global::Exa.WebsetSearchCompletedEvent? websetSearchCompleted = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.WebsetSearchCompleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchCompletedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventWebsetSearchCompletedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchCompletedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.WebsetSearchCompletedEvent)}");
                 websetSearchCompleted = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventImportCreatedEvent? importCreated = default;
+            global::Exa.ImportCreatedEvent? importCreated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.ImportCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventImportCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventImportCreatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventImportCreatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.ImportCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.ImportCreatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.ImportCreatedEvent)}");
                 importCreated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventImportCompletedEvent? importCompleted = default;
+            global::Exa.ImportCompletedEvent? importCompleted = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.ImportCompleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventImportCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventImportCompletedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventImportCompletedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.ImportCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.ImportCompletedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.ImportCompletedEvent)}");
                 importCompleted = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventMonitorCreatedEvent? monitorCreated = default;
+            global::Exa.MonitorCreatedEvent? monitorCreated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.MonitorCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorCreatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventMonitorCreatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorCreatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.MonitorCreatedEvent)}");
                 monitorCreated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventMonitorUpdatedEvent? monitorUpdated = default;
+            global::Exa.MonitorUpdatedEvent? monitorUpdated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.MonitorUpdated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorUpdatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventMonitorUpdatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorUpdatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.MonitorUpdatedEvent)}");
                 monitorUpdated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventMonitorDeletedEvent? monitorDeleted = default;
+            global::Exa.MonitorDeletedEvent? monitorDeleted = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.MonitorDeleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorDeletedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventMonitorDeletedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorDeletedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.MonitorDeletedEvent)}");
                 monitorDeleted = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventMonitorRunCreatedEvent? monitorRunCreated = default;
+            global::Exa.MonitorRunCreatedEvent? monitorRunCreated = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.MonitorRunCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorRunCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorRunCreatedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventMonitorRunCreatedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorRunCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorRunCreatedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.MonitorRunCreatedEvent)}");
                 monitorRunCreated = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Exa.EventMonitorRunCompletedEvent? monitorRunCompleted = default;
+            global::Exa.MonitorRunCompletedEvent? monitorRunCompleted = default;
             if (discriminator?.Type == global::Exa.EventDiscriminatorType.MonitorRunCompleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorRunCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorRunCompletedEvent> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.EventMonitorRunCompletedEvent)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorRunCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorRunCompletedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.MonitorRunCompletedEvent)}");
                 monitorRunCompleted = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
 
@@ -192,104 +192,104 @@ namespace Exa.JsonConverters
 
             if (value.IsWebsetCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetCreatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetCreatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetCreatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetCreatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetCreated(), typeInfo);
             }
             else if (value.IsWebsetDeleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetDeletedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetDeletedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetDeletedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetDeletedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetDeleted(), typeInfo);
             }
             else if (value.IsWebsetIdle)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetIdleEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetIdleEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetIdleEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetIdleEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetIdleEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetIdleEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetIdle(), typeInfo);
             }
             else if (value.IsWebsetPaused)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetPausedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetPausedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetPausedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetPausedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetPausedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetPausedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetPaused(), typeInfo);
             }
             else if (value.IsWebsetItemCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetItemCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetItemCreatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetItemCreatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetItemCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetItemCreatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetItemCreatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetItemCreated(), typeInfo);
             }
             else if (value.IsWebsetItemEnriched)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetItemEnrichedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetItemEnrichedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetItemEnrichedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetItemEnrichedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetItemEnrichedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetItemEnrichedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetItemEnriched(), typeInfo);
             }
             else if (value.IsWebsetSearchCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchCreatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetSearchCreatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchCreatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetSearchCreatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetSearchCreated(), typeInfo);
             }
             else if (value.IsWebsetSearchUpdated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchUpdatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetSearchUpdatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchUpdatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetSearchUpdatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetSearchUpdated(), typeInfo);
             }
             else if (value.IsWebsetSearchCanceled)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchCanceledEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchCanceledEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetSearchCanceledEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchCanceledEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchCanceledEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetSearchCanceledEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetSearchCanceled(), typeInfo);
             }
             else if (value.IsWebsetSearchCompleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventWebsetSearchCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventWebsetSearchCompletedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventWebsetSearchCompletedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.WebsetSearchCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.WebsetSearchCompletedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.WebsetSearchCompletedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickWebsetSearchCompleted(), typeInfo);
             }
             else if (value.IsImportCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventImportCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventImportCreatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventImportCreatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.ImportCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.ImportCreatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.ImportCreatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickImportCreated(), typeInfo);
             }
             else if (value.IsImportCompleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventImportCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventImportCompletedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventImportCompletedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.ImportCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.ImportCompletedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.ImportCompletedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickImportCompleted(), typeInfo);
             }
             else if (value.IsMonitorCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorCreatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventMonitorCreatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorCreatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.MonitorCreatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMonitorCreated(), typeInfo);
             }
             else if (value.IsMonitorUpdated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorUpdatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventMonitorUpdatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorUpdatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorUpdatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.MonitorUpdatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMonitorUpdated(), typeInfo);
             }
             else if (value.IsMonitorDeleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorDeletedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventMonitorDeletedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorDeletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorDeletedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.MonitorDeletedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMonitorDeleted(), typeInfo);
             }
             else if (value.IsMonitorRunCreated)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorRunCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorRunCreatedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventMonitorRunCreatedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorRunCreatedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorRunCreatedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.MonitorRunCreatedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMonitorRunCreated(), typeInfo);
             }
             else if (value.IsMonitorRunCompleted)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.EventMonitorRunCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.EventMonitorRunCompletedEvent?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.EventMonitorRunCompletedEvent).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.MonitorRunCompletedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.MonitorRunCompletedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.MonitorRunCompletedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMonitorRunCompleted(), typeInfo);
             }
         }

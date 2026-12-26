@@ -8,6 +8,10 @@ namespace Exa
         /// List monitors<br/>
         /// Lists all monitors for the authenticated team. Supports filtering by status and cursor-based pagination.
         /// </summary>
+        /// <param name="type">
+        /// Defaults to search monitors. Pass url for URL monitors or all for both.<br/>
+        /// Default Value: search
+        /// </param>
         /// <param name="status">
         /// Filter monitors by status
         /// </param>
@@ -32,6 +36,7 @@ namespace Exa
         ///   -H "x-api-key: $EXA_API_KEY"
         /// </remarks>
         global::System.Threading.Tasks.Task<global::Exa.ListSearchMonitorsResponse> ListMonitorsAsync(
+            string? type = default,
             global::Exa.ListMonitorsStatus? status = default,
             string? cursor = default,
             int? limit = default,
@@ -43,6 +48,10 @@ namespace Exa
         /// List monitors<br/>
         /// Lists all monitors for the authenticated team. Supports filtering by status and cursor-based pagination.
         /// </summary>
+        /// <param name="type">
+        /// Defaults to search monitors. Pass url for URL monitors or all for both.<br/>
+        /// Default Value: search
+        /// </param>
         /// <param name="status">
         /// Filter monitors by status
         /// </param>
@@ -67,6 +76,7 @@ namespace Exa
         ///   -H "x-api-key: $EXA_API_KEY"
         /// </remarks>
         global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.ListSearchMonitorsResponse>> ListMonitorsAsResponseAsync(
+            string? type = default,
             global::Exa.ListMonitorsStatus? status = default,
             string? cursor = default,
             int? limit = default,

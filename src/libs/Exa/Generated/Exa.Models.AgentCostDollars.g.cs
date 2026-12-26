@@ -50,6 +50,12 @@ namespace Exa
         public global::System.Collections.Generic.Dictionary<string, double>? DataSources { get; set; }
 
         /// <summary>
+        /// USD billed for the Agent's browser use, included in `total`. Present only when the run recorded browser spend, which can include a failed or timed-out browser attempt.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("browse")]
+        public double? Browse { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -66,6 +72,9 @@ namespace Exa
         /// <param name="dataSources">
         /// Per-provider cost in dollars for Exa Connect data sources used during the run. Keys are provider names (e.g. `fiber`, `similarweb`). Only providers with non-zero usage are included.
         /// </param>
+        /// <param name="browse">
+        /// USD billed for the Agent's browser use, included in `total`. Present only when the run recorded browser spend, which can include a failed or timed-out browser attempt.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -75,7 +84,8 @@ namespace Exa
             double search,
             double emails,
             double phoneNumbers,
-            global::System.Collections.Generic.Dictionary<string, double>? dataSources)
+            global::System.Collections.Generic.Dictionary<string, double>? dataSources,
+            double? browse)
         {
             this.Total = total;
             this.AgentCompute = agentCompute;
@@ -83,6 +93,7 @@ namespace Exa
             this.Emails = emails;
             this.PhoneNumbers = phoneNumbers;
             this.DataSources = dataSources;
+            this.Browse = browse;
         }
 
         /// <summary>

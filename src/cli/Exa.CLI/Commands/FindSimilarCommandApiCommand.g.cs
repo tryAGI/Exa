@@ -46,7 +46,7 @@ internal static partial class FindSimilarCommandApiCommand
     private static Option<global::Exa.FindSimilarRequestCategory?> Category { get; } = new(
         name: @"--category")
     {
-        Description = @"",
+        Description = @"Focuses results on one kind of page. With `company` or `people`, domain, URL, published-date, and text filters are ignored.",
     };
 
     private static Option<bool?> ExcludeSourceDomain { get; } = CliRuntime.CreateNullableBoolOption(

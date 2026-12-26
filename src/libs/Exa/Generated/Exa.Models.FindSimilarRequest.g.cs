@@ -54,7 +54,7 @@ namespace Exa
         public required string Url { get; set; }
 
         /// <summary>
-        ///
+        /// Focuses results on one kind of page. With `company` or `people`, domain, URL, published-date, and text filters are ignored.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("category")]
         public global::Exa.FindSimilarRequestCategory? Category { get; set; }
@@ -109,7 +109,9 @@ namespace Exa
         /// <param name="endPublishedDate"></param>
         /// <param name="numResults"></param>
         /// <param name="contents"></param>
-        /// <param name="category"></param>
+        /// <param name="category">
+        /// Focuses results on one kind of page. With `company` or `people`, domain, URL, published-date, and text filters are ignored.
+        /// </param>
         /// <param name="excludeSourceDomain"></param>
         /// <param name="startCrawlDate"></param>
         /// <param name="endCrawlDate"></param>

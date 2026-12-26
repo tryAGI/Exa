@@ -45,10 +45,16 @@ namespace Exa.TeamManagement
         public bool? IsOverBudget { get; set; }
 
         /// <summary>
-        ///
+        /// ID of the team the API key belongs to.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("teamId")]
         public global::System.Guid? TeamId { get; set; }
+
+        /// <summary>
+        /// Name of the team the API key belongs to.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("teamName")]
+        public string? TeamName { get; set; }
 
         /// <summary>
         ///
@@ -81,7 +87,12 @@ namespace Exa.TeamManagement
         /// <param name="isOverBudget">
         /// Whether the API key is currently over its budget
         /// </param>
-        /// <param name="teamId"></param>
+        /// <param name="teamId">
+        /// ID of the team the API key belongs to.
+        /// </param>
+        /// <param name="teamName">
+        /// Name of the team the API key belongs to.
+        /// </param>
         /// <param name="createdAt"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -94,6 +105,7 @@ namespace Exa.TeamManagement
             int? budgetCents,
             bool? isOverBudget,
             global::System.Guid? teamId,
+            string? teamName,
             global::System.DateTime? createdAt)
         {
             this.Id = id;
@@ -103,6 +115,7 @@ namespace Exa.TeamManagement
             this.BudgetCents = budgetCents;
             this.IsOverBudget = isOverBudget;
             this.TeamId = teamId;
+            this.TeamName = teamName;
             this.CreatedAt = createdAt;
         }
 

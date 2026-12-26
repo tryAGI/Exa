@@ -21,10 +21,10 @@ namespace Exa
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{ ... }'
         /// </remarks>
-        global::System.Threading.Tasks.Task<global::Exa.SearchMonitor> UpdateMonitorAsync(
+        global::System.Threading.Tasks.Task<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>> UpdateMonitorAsync(
             string id,
 
-            global::Exa.UpdateSearchMonitorParameters request,
+            global::Exa.OneOf<global::Exa.UpdateSearchMonitorParameters, global::Exa.UpdateUrlMonitorParameters, global::Exa.UpdateUrlMonitorTargetsParameters, global::Exa.UpdateUrlMonitorInstructionsParameters> request,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -44,10 +44,10 @@ namespace Exa
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{ ... }'
         /// </remarks>
-        global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.SearchMonitor>> UpdateMonitorAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>>> UpdateMonitorAsResponseAsync(
             string id,
 
-            global::Exa.UpdateSearchMonitorParameters request,
+            global::Exa.OneOf<global::Exa.UpdateSearchMonitorParameters, global::Exa.UpdateUrlMonitorParameters, global::Exa.UpdateUrlMonitorTargetsParameters, global::Exa.UpdateUrlMonitorInstructionsParameters> request,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -57,39 +57,11 @@ namespace Exa
         /// <param name="id">
         /// The monitor ID
         /// </param>
-        /// <param name="name">
-        /// Update the monitor name
-        /// </param>
-        /// <param name="status">
-        /// Update the monitor status (can only set to `active` or `paused`)
-        /// </param>
-        /// <param name="search">
-        /// Partial search params to merge. All fields are optional for updates.
-        /// </param>
-        /// <param name="trigger">
-        /// Update the schedule. Set to null to remove the schedule.
-        /// </param>
-        /// <param name="outputSchema">
-        /// Controls the format of the run output. Defaults to `{ "type": "text" }` if not specified. When `type` is `"text"`, the output is a plain text summary. When `type` is `"object"`, the output is structured JSON. If no `properties` are specified with `"object"` type, a schema is inferred automatically; otherwise the output adheres to the provided schema.
-        /// </param>
-        /// <param name="metadata">
-        /// Update metadata. Set to null to remove. Echoed back in webhook deliveries so you can route updates to systems like Slack.
-        /// </param>
-        /// <param name="webhook">
-        /// Partial webhook params to merge. All fields are optional for updates.
-        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::Exa.SearchMonitor> UpdateMonitorAsync(
+        global::System.Threading.Tasks.Task<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>> UpdateMonitorAsync(
             string id,
-            string? name = default,
-            global::Exa.UpdateSearchMonitorParametersStatus? status = default,
-            global::Exa.UpdateSearchMonitorParametersSearch? search = default,
-            global::Exa.UpdateSearchMonitorParametersTrigger? trigger = default,
-            global::Exa.SearchMonitorOutputSchemaVariant1? outputSchema = default,
-            global::System.Collections.Generic.Dictionary<string, string>? metadata = default,
-            global::Exa.UpdateSearchMonitorParametersWebhook? webhook = default,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

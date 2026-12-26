@@ -113,7 +113,8 @@ Create an asynchronous Agent run. By default, the API returns the run object imm
                         command.Options.Add(CreateAgentRunRequestOptionSetOptions.SystemPrompt);
                         command.Options.Add(CreateAgentRunRequestOptionSetOptions.Effort);
                         command.Options.Add(CreateAgentRunRequestOptionSetOptions.PreviousRunId);
-                        command.Options.Add(CreateAgentRunRequestOptionSetOptions.UserIdentifier);                        command.Options.Add(BudgetOptions.MaxCostDollars);
+                        command.Options.Add(CreateAgentRunRequestOptionSetOptions.UserIdentifier);
+                        command.Options.Add(CreateAgentRunRequestOptionSetOptions.Browse);                        command.Options.Add(BudgetOptions.MaxCostDollars);
                         command.Options.Add(BudgetOptions.MaxDurationSeconds);
           command.Options.Add(RequestInput);
           command.Options.Add(RequestJson);
@@ -152,6 +153,7 @@ Create an asynchronous Agent run. By default, the API returns the run object imm
                         var effort = CliRuntime.WasSpecified(parseResult, CreateAgentRunRequestOptionSetOptions.Effort) ? parseResult.GetValue(CreateAgentRunRequestOptionSetOptions.Effort) : (__requestBase is { } __EffortBaseValue ? __EffortBaseValue.Effort : default);
                         var previousRunId = CliRuntime.WasSpecified(parseResult, CreateAgentRunRequestOptionSetOptions.PreviousRunId) ? parseResult.GetValue(CreateAgentRunRequestOptionSetOptions.PreviousRunId) : (__requestBase is { } __PreviousRunIdBaseValue ? __PreviousRunIdBaseValue.PreviousRunId : default);
                         var userIdentifier = CliRuntime.WasSpecified(parseResult, CreateAgentRunRequestOptionSetOptions.UserIdentifier) ? parseResult.GetValue(CreateAgentRunRequestOptionSetOptions.UserIdentifier) : (__requestBase is { } __UserIdentifierBaseValue ? __UserIdentifierBaseValue.UserIdentifier : default);
+                        var browse = CliRuntime.WasSpecified(parseResult, CreateAgentRunRequestOptionSetOptions.Browse) ? parseResult.GetValue(CreateAgentRunRequestOptionSetOptions.Browse) : (__requestBase is { } __BrowseBaseValue ? __BrowseBaseValue.Browse : default);
 
                         var __BudgetBase = __requestBase is { } __BudgetBaseValue ? __BudgetBaseValue.Budget : default;                        var budgetMaxCostDollars = CliRuntime.WasSpecified(parseResult, BudgetOptions.MaxCostDollars) ? parseResult.GetValue(BudgetOptions.MaxCostDollars) : (__BudgetBase is { } __BudgetmaxCostDollarsBaseValue ? __BudgetmaxCostDollarsBaseValue.MaxCostDollars : default);
                         var budgetMaxDurationSeconds = CliRuntime.WasSpecified(parseResult, BudgetOptions.MaxDurationSeconds) ? parseResult.GetValue(BudgetOptions.MaxDurationSeconds) : (__BudgetBase is { } __BudgetmaxDurationSecondsBaseValue ? __BudgetmaxDurationSecondsBaseValue.MaxDurationSeconds : default);
@@ -183,6 +185,7 @@ Create an asynchronous Agent run. By default, the API returns the run object imm
                                     effort: effort,
                                     previousRunId: previousRunId,
                                     userIdentifier: userIdentifier,
+                                    browse: browse,
                                     budget: budget,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
                                     var resourceId = global::System.Convert.ToString(
@@ -221,6 +224,7 @@ Create an asynchronous Agent run. By default, the API returns the run object imm
                                     effort: effort,
                                     previousRunId: previousRunId,
                                     userIdentifier: userIdentifier,
+                                    browse: browse,
                                     budget: budget,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 

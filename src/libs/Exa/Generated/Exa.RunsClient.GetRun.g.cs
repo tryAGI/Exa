@@ -28,12 +28,18 @@ namespace Exa
         partial void PrepareGetRunArguments(
             global::System.Net.Http.HttpClient httpClient,
             ref string id,
-            ref string runId);
+            ref string runId,
+            ref int? limit,
+            ref string? cursor,
+            ref bool? hasChange);
         partial void PrepareGetRunRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string id,
-            string runId);
+            string runId,
+            int? limit,
+            string? cursor,
+            bool? hasChange);
         partial void ProcessGetRunResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -45,13 +51,23 @@ namespace Exa
 
         /// <summary>
         /// Get a run<br/>
-        /// Retrieves a single run by its ID, including the full output if the run is completed.
+        /// Retrieves a single run by its ID, including its output if the run is completed. For URL monitors, results are paginated (up to `limit`, default 25) with `hasMore` and `nextCursor`.
         /// </summary>
         /// <param name="id">
         /// The monitor ID
         /// </param>
         /// <param name="runId">
         /// The run ID
+        /// </param>
+        /// <param name="limit">
+        /// Maximum number of URL monitor results to return.<br/>
+        /// Default Value: 25
+        /// </param>
+        /// <param name="cursor">
+        /// The nextCursor from the same run and hasChange filter.
+        /// </param>
+        /// <param name="hasChange">
+        /// Filter results by change status. Set to true for changed URLs only, or false for unchanged and errored URLs. Omit to return all results.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -60,15 +76,21 @@ namespace Exa
         /// curl -X GET https://api.exa.ai/monitors/&lt;id&gt;/runs/&lt;runId&gt; \<br/>
         ///   -H "x-api-key: $EXA_API_KEY"
         /// </remarks>
-        public async global::System.Threading.Tasks.Task<global::Exa.SearchMonitorRun> GetRunAsync(
+        public async global::System.Threading.Tasks.Task<global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>> GetRunAsync(
             string id,
             string runId,
+            int? limit = default,
+            string? cursor = default,
+            bool? hasChange = default,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await GetRunAsResponseAsync(
                 id: id,
                 runId: runId,
+                limit: limit,
+                cursor: cursor,
+                hasChange: hasChange,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -77,13 +99,23 @@ namespace Exa
         }
         /// <summary>
         /// Get a run<br/>
-        /// Retrieves a single run by its ID, including the full output if the run is completed.
+        /// Retrieves a single run by its ID, including its output if the run is completed. For URL monitors, results are paginated (up to `limit`, default 25) with `hasMore` and `nextCursor`.
         /// </summary>
         /// <param name="id">
         /// The monitor ID
         /// </param>
         /// <param name="runId">
         /// The run ID
+        /// </param>
+        /// <param name="limit">
+        /// Maximum number of URL monitor results to return.<br/>
+        /// Default Value: 25
+        /// </param>
+        /// <param name="cursor">
+        /// The nextCursor from the same run and hasChange filter.
+        /// </param>
+        /// <param name="hasChange">
+        /// Filter results by change status. Set to true for changed URLs only, or false for unchanged and errored URLs. Omit to return all results.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -92,9 +124,12 @@ namespace Exa
         /// curl -X GET https://api.exa.ai/monitors/&lt;id&gt;/runs/&lt;runId&gt; \<br/>
         ///   -H "x-api-key: $EXA_API_KEY"
         /// </remarks>
-        public async global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.SearchMonitorRun>> GetRunAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>>> GetRunAsResponseAsync(
             string id,
             string runId,
+            int? limit = default,
+            string? cursor = default,
+            bool? hasChange = default,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -103,7 +138,10 @@ namespace Exa
             PrepareGetRunArguments(
                 httpClient: HttpClient,
                 id: ref id,
-                runId: ref runId);
+                runId: ref runId,
+                limit: ref limit,
+                cursor: ref cursor,
+                hasChange: ref hasChange);
 
 
             var __authorizations = global::Exa.EndPointSecurityResolver.ResolveAuthorizations(
@@ -131,6 +169,11 @@ namespace Exa
                             var __pathBuilder = new global::Exa.PathBuilder(
                                 path: $"/monitors/{id}/runs/{runId}",
                                 baseUri: HttpClient.BaseAddress ?? new global::System.Uri("https://api.exa.ai/", global::System.UriKind.RelativeOrAbsolute));
+                            __pathBuilder
+                                .AddOptionalParameter("limit", limit?.ToString())
+                                .AddOptionalParameter("cursor", cursor)
+                                .AddOptionalParameter("hasChange", hasChange?.ToString().ToLowerInvariant())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Exa.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -172,7 +215,10 @@ namespace Exa
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
                     id: id,
-                    runId: runId);
+                    runId: runId,
+                    limit: limit,
+                    cursor: cursor,
+                    hasChange: hasChange);
 
                 return __httpRequest;
             }
@@ -362,13 +408,13 @@ namespace Exa
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = global::Exa.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = global::Exa.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -379,7 +425,7 @@ namespace Exa
 
                                 throw global::Exa.ApiException<global::Exa.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_400 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
                                     responseBody: __content_400,
                                     responseObject: __value_400,
@@ -399,13 +445,13 @@ namespace Exa
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::Exa.ErrorResponse.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::Exa.ErrorResponse.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -416,7 +462,7 @@ namespace Exa
 
                                 throw global::Exa.ApiException<global::Exa.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
@@ -436,13 +482,13 @@ namespace Exa
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_403 = global::Exa.ErrorResponse.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_403, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_403 = global::Exa.ErrorResponse.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_403, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -453,7 +499,7 @@ namespace Exa
 
                                 throw global::Exa.ApiException<global::Exa.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseObject: __value_403,
@@ -473,13 +519,13 @@ namespace Exa
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::Exa.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::Exa.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -490,7 +536,7 @@ namespace Exa
 
                                 throw global::Exa.ApiException<global::Exa.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
@@ -510,13 +556,13 @@ namespace Exa
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_500 = global::Exa.ErrorResponse.FromJson(__content_500, JsonSerializerContext);
+                                        __value_500 = __content_500 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_500, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_500 = global::Exa.ErrorResponse.FromJson(__content_500, JsonSerializerContext);
+                                        __value_500 = __content_500 is not { Length: > 0 } ? null : global::Exa.ErrorResponse.FromJson(__content_500, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -527,7 +573,7 @@ namespace Exa
 
                                 throw global::Exa.ApiException<global::Exa.ErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_500 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_500 is { Length: > 0 } ? __content_500 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_500,
                                     responseBody: __content_500,
                                     responseObject: __value_500,
@@ -558,9 +604,9 @@ namespace Exa
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Exa.SearchMonitorRun.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Exa.AutoSDKHttpResponse<global::Exa.SearchMonitorRun>(
+                                    return new global::Exa.AutoSDKHttpResponse<global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Exa.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -570,7 +616,7 @@ namespace Exa
                                 {
                                     throw global::Exa.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -590,9 +636,9 @@ namespace Exa
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Exa.SearchMonitorRun.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Exa.AutoSDKHttpResponse<global::Exa.SearchMonitorRun>(
+                                    return new global::Exa.AutoSDKHttpResponse<global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Exa.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -615,7 +661,7 @@ namespace Exa
 
                                     throw global::Exa.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

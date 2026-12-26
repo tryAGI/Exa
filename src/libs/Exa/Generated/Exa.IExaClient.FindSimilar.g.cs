@@ -47,7 +47,9 @@ namespace Exa
         /// <param name="url">
         /// The url for which you would like to find similar links.
         /// </param>
-        /// <param name="category"></param>
+        /// <param name="category">
+        /// Focuses results on one kind of page. With `company` or `people`, domain, URL, published-date, and text filters are ignored.
+        /// </param>
         /// <param name="excludeSourceDomain"></param>
         /// <param name="startCrawlDate"></param>
         /// <param name="endCrawlDate"></param>

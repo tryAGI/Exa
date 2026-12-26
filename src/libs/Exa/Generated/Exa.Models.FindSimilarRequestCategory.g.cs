@@ -4,7 +4,7 @@
 namespace Exa
 {
     /// <summary>
-    /// A data category to focus on. Other strings are accepted and used as category hints. `people` and `company` return higher-quality people profiles and company pages. `publication` returns scholarly publications such as research papers, preprints, and journal articles, with metadata like authors, venue, and citations. With `company` or `people`, domain, URL, published-date, and text filters are ignored.
+    ///
     /// </summary>
     public enum FindSimilarRequestCategory
     {

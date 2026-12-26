@@ -12,44 +12,39 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.CreateImportParametersDiscriminatorFormat? Format { get; }
-
-        /// <summary>
-        ///
-        /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Exa.CreateImportParametersVariant1? Csv { get; init; }
+        public global::Exa.CreateImportParametersVariant1? CreateImportParametersVariant1 { get; init; }
 #else
-        public global::Exa.CreateImportParametersVariant1? Csv { get; }
+        public global::Exa.CreateImportParametersVariant1? CreateImportParametersVariant1 { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Csv))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CreateImportParametersVariant1))]
 #endif
-        public bool IsCsv => Csv != null;
+        public bool IsCreateImportParametersVariant1 => CreateImportParametersVariant1 != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickCsv(
+        public bool TryPickCreateImportParametersVariant1(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
             out global::Exa.CreateImportParametersVariant1? value)
         {
-            value = Csv;
-            return IsCsv;
+            value = CreateImportParametersVariant1;
+            return IsCreateImportParametersVariant1;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::Exa.CreateImportParametersVariant1 PickCsv() => Csv is { } value
+        public global::Exa.CreateImportParametersVariant1 PickCreateImportParametersVariant1() => CreateImportParametersVariant1 is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Csv' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CreateImportParametersVariant1' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -58,46 +53,33 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Exa.CreateImportParametersVariant1?(CreateImportParameters @this) => @this.Csv;
+        public static implicit operator global::Exa.CreateImportParametersVariant1?(CreateImportParameters @this) => @this.CreateImportParametersVariant1;
 
         /// <summary>
         ///
         /// </summary>
         public CreateImportParameters(global::Exa.CreateImportParametersVariant1? value)
         {
-            Csv = value;
+            CreateImportParametersVariant1 = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static CreateImportParameters FromCsv(global::Exa.CreateImportParametersVariant1? value) => new CreateImportParameters(value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public CreateImportParameters(
-            global::Exa.CreateImportParametersDiscriminatorFormat? format,
-            global::Exa.CreateImportParametersVariant1? csv
-            )
-        {
-            Format = format;
-
-            Csv = csv;
-        }
+        public static CreateImportParameters FromCreateImportParametersVariant1(global::Exa.CreateImportParametersVariant1? value) => new CreateImportParameters(value);
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            Csv as object
+            CreateImportParametersVariant1 as object
             ;
 
         /// <summary>
         ///
         /// </summary>
         public override string? ToString() =>
-            Csv?.ToString()
+            CreateImportParametersVariant1?.ToString()
             ;
 
         /// <summary>
@@ -105,14 +87,14 @@ namespace Exa
         /// </summary>
         public bool Validate()
         {
-            return IsCsv;
+            return IsCreateImportParametersVariant1;
         }
 
         /// <summary>
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::Exa.CreateImportParametersVariant1, TResult>? csv = null,
+            global::System.Func<global::Exa.CreateImportParametersVariant1, TResult>? createImportParametersVariant1 = null,
             bool validate = true)
         {
             if (validate)
@@ -120,9 +102,9 @@ namespace Exa
                 Validate();
             }
 
-            if (Csv is { } __value0 && csv != null)
+            if (CreateImportParametersVariant1 is { } __value0 && createImportParametersVariant1 != null)
             {
-                return csv(__value0);
+                return createImportParametersVariant1(__value0);
             }
 
             return default(TResult);
@@ -132,7 +114,7 @@ namespace Exa
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::Exa.CreateImportParametersVariant1>? csv = null,
+            global::System.Action<global::Exa.CreateImportParametersVariant1>? createImportParametersVariant1 = null,
             bool validate = true)
         {
             if (validate)
@@ -140,9 +122,9 @@ namespace Exa
                 Validate();
             }
 
-            if (Csv is { } __value0)
+            if (CreateImportParametersVariant1 is { } __value0)
             {
-                csv?.Invoke(__value0);
+                createImportParametersVariant1?.Invoke(__value0);
             }
         }
 
@@ -150,7 +132,7 @@ namespace Exa
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::Exa.CreateImportParametersVariant1>? csv = null,
+            global::System.Action<global::Exa.CreateImportParametersVariant1>? createImportParametersVariant1 = null,
             bool validate = true)
         {
             if (validate)
@@ -158,9 +140,9 @@ namespace Exa
                 Validate();
             }
 
-            if (Csv is { } __value0)
+            if (CreateImportParametersVariant1 is { } __value0)
             {
-                csv?.Invoke(__value0);
+                createImportParametersVariant1?.Invoke(__value0);
             }
         }
 
@@ -171,7 +153,7 @@ namespace Exa
         {
             var fields = new object?[]
             {
-                Csv,
+                CreateImportParametersVariant1,
                 typeof(global::Exa.CreateImportParametersVariant1),
             };
             const int offset = unchecked((int)2166136261);
@@ -189,7 +171,7 @@ namespace Exa
         public bool Equals(CreateImportParameters other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::Exa.CreateImportParametersVariant1?>.Default.Equals(Csv, other.Csv)
+                global::System.Collections.Generic.EqualityComparer<global::Exa.CreateImportParametersVariant1?>.Default.Equals(CreateImportParametersVariant1, other.CreateImportParametersVariant1)
                 ;
         }
 

@@ -9,6 +9,13 @@ namespace Exa
     public sealed partial class BatchMonitorsRequestFilter
     {
         /// <summary>
+        /// Defaults to search monitors. Pass url for URL monitors or all for both.<br/>
+        /// Default Value: search
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("type")]
+        public string? Type { get; set; }
+
+        /// <summary>
         /// Filter by name (case-insensitive substring match)
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -36,6 +43,10 @@ namespace Exa
         /// <summary>
         /// Initializes a new instance of the <see cref="BatchMonitorsRequestFilter" /> class.
         /// </summary>
+        /// <param name="type">
+        /// Defaults to search monitors. Pass url for URL monitors or all for both.<br/>
+        /// Default Value: search
+        /// </param>
         /// <param name="name">
         /// Filter by name (case-insensitive substring match)
         /// </param>
@@ -49,10 +60,12 @@ namespace Exa
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BatchMonitorsRequestFilter(
+            string? type,
             string? name,
             global::Exa.BatchMonitorsRequestFilterStatus? status,
             global::System.Collections.Generic.Dictionary<string, string>? metadata)
         {
+            this.Type = type;
             this.Name = name;
             this.Status = status;
             this.Metadata = metadata;

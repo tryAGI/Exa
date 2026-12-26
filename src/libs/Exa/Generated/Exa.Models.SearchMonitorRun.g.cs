@@ -23,6 +23,13 @@ namespace Exa
         public required string MonitorId { get; set; }
 
         /// <summary>
+        /// The type of monitor that produced the run.
+        /// </summary>
+        /// <default>"search"</default>
+        [global::System.Text.Json.Serialization.JsonPropertyName("type")]
+        public string Type { get; set; } = "search";
+
+        /// <summary>
         /// The status of the run
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
@@ -131,6 +138,9 @@ namespace Exa
         /// <param name="durationMs">
         /// Total execution time in milliseconds
         /// </param>
+        /// <param name="type">
+        /// The type of monitor that produced the run.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -146,10 +156,12 @@ namespace Exa
             global::System.DateTime? completedAt,
             global::System.DateTime? failedAt,
             global::System.DateTime? cancelledAt,
-            int? durationMs)
+            int? durationMs,
+            string type = "search")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.MonitorId = monitorId ?? throw new global::System.ArgumentNullException(nameof(monitorId));
+            this.Type = type;
             this.Status = status;
             this.Output = output;
             this.FailReason = failReason;

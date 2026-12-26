@@ -74,7 +74,7 @@ namespace Exa
         /// <param name="type">
         /// The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications.<br/>
         /// - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications.<br/>
-        /// - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, and `compliance`; a request that sets any other parameter is rejected. Lite serves content directly from Exa’s regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported.<br/>
+        /// - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa’s regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported.<br/>
         /// - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search.<br/>
         /// - `deep`: Conducts comprehensive multi-step research with synthesis.<br/>
         /// - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter.<br/>
@@ -82,7 +82,9 @@ namespace Exa
         /// - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API.<br/>
         /// Default Value: auto
         /// </param>
-        /// <param name="category"></param>
+        /// <param name="category">
+        /// Legacy. Use `query` instead. Focuses results on one kind of page. In new integrations, describe the kind of page you want in the query, such as "10-K filings" or "peer-reviewed papers". `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error.
+        /// </param>
         /// <param name="userLocation"></param>
         /// <param name="compliance"></param>
         /// <param name="outputSchema"></param>
@@ -94,6 +96,9 @@ namespace Exa
         /// Example: 7f3a9c52-1d4e-4b8a-9e60-2c5d8a1f0b37
         /// </param>
         /// <param name="systemPrompt"></param>
+        /// <param name="decisions">
+        /// Typed questions answered from the search results and returned in `decisions`.
+        /// </param>
         /// <param name="startCrawlDate"></param>
         /// <param name="endCrawlDate"></param>
         /// <param name="context"></param>
@@ -118,6 +123,7 @@ namespace Exa
             string? objective = default,
             string? userIdentifier = default,
             string? systemPrompt = default,
+            global::Exa.DecisionsInput? decisions = default,
             global::System.DateTime? startCrawlDate = default,
             global::System.DateTime? endCrawlDate = default,
             global::Exa.OneOf<bool?, global::Exa.SearchRequestContextVariant1>? context = default,

@@ -38,7 +38,7 @@ internal static partial class MonitorsTriggerMonitorCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"trigger-monitor", @"Trigger a monitor
-Triggers a run immediately, regardless of the schedule. Works for monitors with status `active` or `paused`.");
+Triggers a run immediately, regardless of the schedule. Requires monitor status `active`.");
                         command.Arguments.Add(Id);
 
 

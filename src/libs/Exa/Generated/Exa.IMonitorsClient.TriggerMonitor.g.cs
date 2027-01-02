@@ -6,7 +6,7 @@ namespace Exa
     {
         /// <summary>
         /// Trigger a monitor<br/>
-        /// Triggers a run immediately, regardless of the schedule. Works for monitors with status `active` or `paused`.
+        /// Triggers a run immediately, regardless of the schedule. Requires monitor status `active`.
         /// </summary>
         /// <param name="id">
         /// The monitor ID
@@ -24,7 +24,7 @@ namespace Exa
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Trigger a monitor<br/>
-        /// Triggers a run immediately, regardless of the schedule. Works for monitors with status `active` or `paused`.
+        /// Triggers a run immediately, regardless of the schedule. Requires monitor status `active`.
         /// </summary>
         /// <param name="id">
         /// The monitor ID

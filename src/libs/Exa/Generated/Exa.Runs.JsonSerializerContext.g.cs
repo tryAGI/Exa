@@ -25,9 +25,12 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ErrorResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<string, global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>), TypeInfoPropertyName = "OneOfStringDictionaryStringJsonValue2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ListSearchMonitorRunsResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchMonitorRun>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>), TypeInfoPropertyName = "OneOfSearchMonitorRunUrlMonitorRun2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRun))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlMonitorRun))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunStatus), TypeInfoPropertyName = "SearchMonitorRunStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunFailReason), TypeInfoPropertyName = "SearchMonitorRunFailReason2")]
@@ -36,19 +39,33 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.SearchMonitorRunOutputGroundingVariant1ItemCitation>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemCitation))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence), TypeInfoPropertyName = "SearchMonitorRunOutputGroundingVariant1ItemConfidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlMonitorRunStatus), TypeInfoPropertyName = "UrlMonitorRunStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlChangeOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlMonitorRunFailReason), TypeInfoPropertyName = "UrlMonitorRunFailReason2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.OneOf<global::Exa.UrlChangeOutputResultVariant1, global::Exa.UrlChangeOutputResultVariant2>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.UrlChangeOutputResultVariant1, global::Exa.UrlChangeOutputResultVariant2>), TypeInfoPropertyName = "OneOfUrlChangeOutputResultVariant1UrlChangeOutputResultVariant22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlChangeOutputResultVariant1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlChangeOutputResultVariant1Error))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlChangeOutputResultVariant2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(double?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.JsonValue?), TypeInfoPropertyName = "NullableJsonValue2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<string, global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>?), TypeInfoPropertyName = "NullableOneOfStringDictionaryStringJsonValue2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>?), TypeInfoPropertyName = "NullableOneOfSearchMonitorRunUrlMonitorRun2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunStatus?), TypeInfoPropertyName = "NullableSearchMonitorRunStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunFailReason?), TypeInfoPropertyName = "NullableSearchMonitorRunFailReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?), TypeInfoPropertyName = "NullableSearchMonitorRunOutputGroundingVariant1ItemConfidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlMonitorRunStatus?), TypeInfoPropertyName = "NullableUrlMonitorRunStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UrlMonitorRunFailReason?), TypeInfoPropertyName = "NullableUrlMonitorRunFailReason2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.OneOf<global::Exa.UrlChangeOutputResultVariant1, global::Exa.UrlChangeOutputResultVariant2>?), TypeInfoPropertyName = "NullableOneOfUrlChangeOutputResultVariant1UrlChangeOutputResultVariant22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.JsonValue?>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorRun>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.OneOf<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorRunOutputGroundingVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.SearchMonitorRunOutputGroundingVariant1ItemCitation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Exa.OneOf<global::Exa.UrlChangeOutputResultVariant1, global::Exa.UrlChangeOutputResultVariant2>>))]
     internal sealed partial class RunsSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -101,8 +118,12 @@ namespace Exa
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.UrlChangeOutputResultVariant1, global::Exa.UrlChangeOutputResultVariant2>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.Dictionary<string, global::Exa.JsonValue?>>());
             options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
+            options.Converters.Add(new global::Exa.JsonConverters.OneOfJsonConverter<global::Exa.SearchMonitorRun, global::Exa.UrlMonitorRun>());
             options.Converters.Add(new global::Exa.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -135,7 +156,15 @@ namespace Exa
 
                     || typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence)
 
-                    || typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?);
+                    || typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?)
+
+                    || typeToConvert == typeof(global::Exa.UrlMonitorRunStatus)
+
+                    || typeToConvert == typeof(global::Exa.UrlMonitorRunStatus?)
+
+                    || typeToConvert == typeof(global::Exa.UrlMonitorRunFailReason)
+
+                    || typeToConvert == typeof(global::Exa.UrlMonitorRunFailReason?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -170,6 +199,26 @@ namespace Exa
                 if (typeToConvert == typeof(global::Exa.SearchMonitorRunOutputGroundingVariant1ItemConfidence?))
                 {
                     return new global::Exa.JsonConverters.SearchMonitorRunOutputGroundingVariant1ItemConfidenceNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.UrlMonitorRunStatus))
+                {
+                    return new global::Exa.JsonConverters.UrlMonitorRunStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.UrlMonitorRunStatus?))
+                {
+                    return new global::Exa.JsonConverters.UrlMonitorRunStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.UrlMonitorRunFailReason))
+                {
+                    return new global::Exa.JsonConverters.UrlMonitorRunFailReasonJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Exa.UrlMonitorRunFailReason?))
+                {
+                    return new global::Exa.JsonConverters.UrlMonitorRunFailReasonNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }

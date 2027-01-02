@@ -58,6 +58,10 @@ namespace Exa
         /// </summary>
         public global::Exa.AutoSDKClientOptions Options { get; }
 
+        /// <summary>
+        /// Creates idempotency keys for generated idempotent requests when the caller does not provide one.
+        /// </summary>
+        public global::System.Func<string> CreateIdempotencyKey { get; set; }
 
         /// <summary>
         ///
@@ -73,7 +77,17 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
+        public ApiKeysClient ApiKeys { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public BatchesClient Batches { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BillingClient Billing { get; }
 
         /// <summary>
         ///
@@ -119,6 +133,11 @@ namespace Exa
         ///
         /// </summary>
         public TeamsClient Teams { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public UsageClient Usage { get; }
 
         /// <summary>
         ///

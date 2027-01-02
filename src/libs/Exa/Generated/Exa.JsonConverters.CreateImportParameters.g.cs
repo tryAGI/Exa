@@ -15,23 +15,85 @@ namespace Exa.JsonConverters
             options = options ?? throw new global::System.ArgumentNullException(nameof(options));
             var typeInfoResolver = options.TypeInfoResolver ?? throw new global::System.InvalidOperationException("TypeInfoResolver is not set.");
 
-
-            var readerCopy = reader;
-            var discriminatorTypeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.CreateImportParametersDiscriminator), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.CreateImportParametersDiscriminator> ??
-                            throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.CreateImportParametersDiscriminator)}");
-            var discriminator = global::System.Text.Json.JsonSerializer.Deserialize(ref readerCopy, discriminatorTypeInfo);
-
-            global::Exa.CreateImportParametersVariant1? csv = default;
-            if (discriminator?.Format == global::Exa.CreateImportParametersDiscriminatorFormat.Csv)
+            using var __jsonDocument = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
+            var __rawJson = __jsonDocument.RootElement.GetRawText();
+            var __jsonProps = new global::System.Collections.Generic.HashSet<string>();
+            if (__jsonDocument.RootElement.ValueKind == global::System.Text.Json.JsonValueKind.Object)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.CreateImportParametersVariant1), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.CreateImportParametersVariant1> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Exa.CreateImportParametersVariant1)}");
-                csv = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+                foreach (var __jsonProp in __jsonDocument.RootElement.EnumerateObject())
+                {
+                    __jsonProps.Add(__jsonProp.Name);
+                    if (__jsonProp.Value.ValueKind == global::System.Text.Json.JsonValueKind.Object)
+                    {
+                        foreach (var __nestedJsonProp in __jsonProp.Value.EnumerateObject())
+                        {
+                            __jsonProps.Add(__jsonProp.Name + "." + __nestedJsonProp.Name);
+                        }
+                    }
+
+                }
+            }
+
+            var __score0 = 0;
+            if (__jsonProps.Contains("count")) __score0++;
+            if (__jsonProps.Contains("csv")) __score0++;
+            if (__jsonProps.Contains("csv.identifier")) __score0++;
+            if (__jsonProps.Contains("entity")) __score0++;
+            if (__jsonProps.Contains("format")) __score0++;
+            if (__jsonProps.Contains("metadata")) __score0++;
+            if (__jsonProps.Contains("size")) __score0++;
+            if (__jsonProps.Contains("title")) __score0++;
+            var __bestScore = 0;
+            var __bestIndex = -1;
+            if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
+
+            global::Exa.CreateImportParametersVariant1? createImportParametersVariant1 = default;
+            if (__bestIndex >= 0)
+            {
+                if (__bestIndex == 0)
+                {
+                    try
+                    {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.CreateImportParametersVariant1), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.CreateImportParametersVariant1> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.CreateImportParametersVariant1).Name}");
+                        createImportParametersVariant1 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+            }
+
+            if (createImportParametersVariant1 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.CreateImportParametersVariant1), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.CreateImportParametersVariant1> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.CreateImportParametersVariant1).Name}");
+                    createImportParametersVariant1 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
             }
 
             var __value = new global::Exa.CreateImportParameters(
-                discriminator?.Format,
-                csv
+                createImportParametersVariant1
                 );
 
             return __value;
@@ -46,11 +108,11 @@ namespace Exa.JsonConverters
             options = options ?? throw new global::System.ArgumentNullException(nameof(options));
             var typeInfoResolver = options.TypeInfoResolver ?? throw new global::System.InvalidOperationException("TypeInfoResolver is not set.");
 
-            if (value.IsCsv)
+            if (value.IsCreateImportParametersVariant1)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Exa.CreateImportParametersVariant1), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Exa.CreateImportParametersVariant1?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Exa.CreateImportParametersVariant1).Name}");
-                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCsv(), typeInfo);
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCreateImportParametersVariant1(), typeInfo);
             }
         }
     }

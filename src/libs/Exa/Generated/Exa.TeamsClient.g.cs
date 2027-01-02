@@ -12,7 +12,7 @@ namespace Exa
         /// <summary>
         ///
         /// </summary>
-        public const string DefaultBaseUrl = "https://api.exa.ai/";
+        public const string DefaultBaseUrl = "https://api.exa.ai/websets";
 
         private bool _disposeHttpClient = true;
 
@@ -33,6 +33,10 @@ namespace Exa
 
         /// <inheritdoc/>
         public global::Exa.AutoSDKClientOptions Options { get; }
+
+
+        /// <inheritdoc/>
+        public global::System.Func<string> CreateIdempotencyKey { get; set; } = () => global::System.Guid.NewGuid().ToString("D");
 
 
         internal global::Exa.AutoSDKServerConfiguration AutoSDKServerConfiguration { get; set; } = new global::Exa.AutoSDKServerConfiguration();
@@ -147,5 +151,36 @@ namespace Exa
             global::System.Net.Http.HttpClient client,
             global::System.Net.Http.HttpResponseMessage response,
             ref string content);
+
+
+        private global::System.Uri? ResolveBaseUri(
+            global::Exa.AutoSDKServer[] servers,
+            string defaultBaseUrl)
+        {
+            if (AutoSDKServerConfiguration.ExplicitBaseUri is global::System.Uri explicitBaseUri)
+            {
+                return explicitBaseUri;
+            }
+
+            if (AutoSDKServerConfiguration.SelectedServer is global::Exa.AutoSDKServer selectedServer)
+            {
+                foreach (var server in servers)
+                {
+                    if (string.Equals(server.Id, selectedServer.Id, global::System.StringComparison.Ordinal))
+                    {
+                        return server.Uri;
+                    }
+                }
+            }
+
+            if (servers.Length > 0)
+            {
+                return servers[0].Uri;
+            }
+
+            return string.IsNullOrWhiteSpace(defaultBaseUrl)
+                ? HttpClient.BaseAddress
+                : new global::System.Uri(defaultBaseUrl, global::System.UriKind.RelativeOrAbsolute);
+        }
     }
 }

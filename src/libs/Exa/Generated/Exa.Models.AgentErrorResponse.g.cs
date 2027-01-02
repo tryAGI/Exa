@@ -4,7 +4,7 @@
 namespace Exa
 {
     /// <summary>
-    ///
+    /// Error response from the Agent API, whose `error` is an object. The request ID is in the `x-request-id` header.
     /// </summary>
     public sealed partial class AgentErrorResponse
     {

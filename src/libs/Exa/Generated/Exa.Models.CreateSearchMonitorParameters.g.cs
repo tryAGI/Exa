@@ -9,6 +9,18 @@ namespace Exa
     public sealed partial class CreateSearchMonitorParameters
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("type")]
+        public string? Type { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("url")]
+        public object? Url { get; set; }
+
+        /// <summary>
         /// An optional name for the monitor
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -57,6 +69,8 @@ namespace Exa
         /// </summary>
         /// <param name="search"></param>
         /// <param name="webhook"></param>
+        /// <param name="type"></param>
+        /// <param name="url"></param>
         /// <param name="name">
         /// An optional name for the monitor
         /// </param>
@@ -73,11 +87,15 @@ namespace Exa
         public CreateSearchMonitorParameters(
             global::Exa.SearchMonitorSearch search,
             global::Exa.SearchMonitorWebhook webhook,
+            string? type,
+            object? url,
             string? name,
             global::Exa.SearchMonitorTrigger? trigger,
             global::Exa.SearchMonitorOutputSchemaVariant1? outputSchema,
             global::System.Collections.Generic.Dictionary<string, string>? metadata)
         {
+            this.Type = type;
+            this.Url = url;
             this.Name = name;
             this.Search = search ?? throw new global::System.ArgumentNullException(nameof(search));
             this.Trigger = trigger;

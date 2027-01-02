@@ -137,7 +137,8 @@ internal static partial class GetContentsCommandApiCommand
 
     public static Command Create(string? commandName = null)
     {
-        var command = new Command(commandName ?? @"get-contents", @"Contents");
+        var command = new Command(commandName ?? @"get-contents", @"Contents
+Extract text, highlights, summaries, and metadata from a list of URLs, including PDFs. Returns cached content when available and fetches uncached URLs live.");
                         command.Options.Add(Ids);
                         command.Options.Add(Urls);
                         command.Options.Add(Compliance);

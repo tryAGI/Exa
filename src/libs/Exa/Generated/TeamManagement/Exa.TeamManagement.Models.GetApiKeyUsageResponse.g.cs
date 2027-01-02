@@ -27,10 +27,16 @@ namespace Exa.TeamManagement
         public string? ApiKeyName { get; set; }
 
         /// <summary>
-        /// The team ID this key belongs to
+        /// ID of the team the API key belongs to.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("team_id")]
         public global::System.Guid? TeamId { get; set; }
+
+        /// <summary>
+        /// Name of the team the API key belongs to.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("team_name")]
+        public string? TeamName { get; set; }
 
         /// <summary>
         ///
@@ -77,7 +83,10 @@ namespace Exa.TeamManagement
         /// The name of the API key
         /// </param>
         /// <param name="teamId">
-        /// The team ID this key belongs to
+        /// ID of the team the API key belongs to.
+        /// </param>
+        /// <param name="teamName">
+        /// Name of the team the API key belongs to.
         /// </param>
         /// <param name="period"></param>
         /// <param name="totalCostUsd">
@@ -96,6 +105,7 @@ namespace Exa.TeamManagement
             global::System.Guid? apiKeyId,
             string? apiKeyName,
             global::System.Guid? teamId,
+            string? teamName,
             global::Exa.TeamManagement.GetApiKeyUsageResponsePeriod? period,
             double? totalCostUsd,
             global::System.Collections.Generic.IList<global::Exa.TeamManagement.GetApiKeyUsageResponseCostBreakdownItem>? costBreakdown,
@@ -105,6 +115,7 @@ namespace Exa.TeamManagement
             this.ApiKeyId = apiKeyId;
             this.ApiKeyName = apiKeyName;
             this.TeamId = teamId;
+            this.TeamName = teamName;
             this.Period = period;
             this.TotalCostUsd = totalCostUsd;
             this.CostBreakdown = costBreakdown;

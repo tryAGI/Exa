@@ -35,6 +35,10 @@ namespace Exa
         public global::Exa.AutoSDKClientOptions Options { get; }
 
 
+        /// <inheritdoc/>
+        public global::System.Func<string> CreateIdempotencyKey { get; set; } = () => global::System.Guid.NewGuid().ToString("D");
+
+
         internal global::Exa.AutoSDKServerConfiguration AutoSDKServerConfiguration { get; set; } = new global::Exa.AutoSDKServerConfiguration();
 
         internal global::System.Lazy<global::System.Text.Json.Serialization.JsonSerializerContext>? JsonSerializerContextProvider { get; set; }

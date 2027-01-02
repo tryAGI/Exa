@@ -4,7 +4,7 @@
 namespace Exa
 {
     /// <summary>
-    /// A data category to focus on. Other strings are accepted and used as category hints. `people` and `company` return higher-quality people profiles and company pages. `publication` returns scholarly publications such as research papers, preprints, and journal articles, with metadata like authors, venue, and citations. `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error.
+    ///
     /// </summary>
     public enum SearchRequestCategory
     {

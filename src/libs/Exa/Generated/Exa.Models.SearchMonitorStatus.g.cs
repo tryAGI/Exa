@@ -4,7 +4,7 @@
 namespace Exa
 {
     /// <summary>
-    /// The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures.
+    /// The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures.
     /// </summary>
     public enum SearchMonitorStatus
     {

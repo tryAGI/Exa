@@ -28,6 +28,12 @@ namespace Exa
         public global::Exa.SearchSynthesisOutputOutput? Output { get; set; }
 
         /// <summary>
+        /// Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("decisions")]
+        public global::Exa.SearchDecisionsOutput? Decisions { get; set; }
+
+        /// <summary>
         /// Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("searchTime")]
@@ -62,6 +68,9 @@ namespace Exa
         /// Unique identifier for the request.
         /// </param>
         /// <param name="output"></param>
+        /// <param name="decisions">
+        /// Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set.
+        /// </param>
         /// <param name="costDollars">
         /// Estimated dollar cost of the request. Which fields appear depends on the endpoint.
         /// </param>
@@ -74,6 +83,7 @@ namespace Exa
             double searchTime,
             string? requestId,
             global::Exa.SearchSynthesisOutputOutput? output,
+            global::Exa.SearchDecisionsOutput? decisions,
             global::Exa.CostDollarsOutput? costDollars,
             global::System.Collections.Generic.IList<global::Exa.SearchStreamDoneChunkOutputChoice>? choices,
             string type = "done")
@@ -81,6 +91,7 @@ namespace Exa
             this.RequestId = requestId;
             this.Type = type;
             this.Output = output;
+            this.Decisions = decisions;
             this.SearchTime = searchTime;
             this.CostDollars = costDollars;
             this.Choices = choices;

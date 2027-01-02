@@ -16,13 +16,20 @@ namespace Exa
         public required string Id { get; set; }
 
         /// <summary>
+        /// The type of monitor.
+        /// </summary>
+        /// <default>"search"</default>
+        [global::System.Text.Json.Serialization.JsonPropertyName("type")]
+        public string Type { get; set; } = "search";
+
+        /// <summary>
         /// An optional display name
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         public string? Name { get; set; }
 
         /// <summary>
-        /// The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures.
+        /// The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Exa.JsonConverters.SearchMonitorStatusJsonConverter))]
@@ -94,7 +101,7 @@ namespace Exa
         /// The unique identifier for the monitor
         /// </param>
         /// <param name="status">
-        /// The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures.
+        /// The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures.
         /// </param>
         /// <param name="search"></param>
         /// <param name="webhook"></param>
@@ -119,6 +126,9 @@ namespace Exa
         /// <param name="nextRunAt">
         /// When the next scheduled run will occur. Null if no trigger is set.
         /// </param>
+        /// <param name="type">
+        /// The type of monitor.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -133,9 +143,11 @@ namespace Exa
             global::Exa.SearchMonitorTriggerOutput? trigger,
             global::Exa.SearchMonitorOutputSchemaOutputVariant1? outputSchema,
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
-            global::System.DateTime? nextRunAt)
+            global::System.DateTime? nextRunAt,
+            string type = "search")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.Type = type;
             this.Name = name;
             this.Status = status;
             this.Search = search ?? throw new global::System.ArgumentNullException(nameof(search));

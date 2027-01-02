@@ -4,7 +4,7 @@
 namespace Exa
 {
     /// <summary>
-    /// x402 payment challenge: the standard error envelope extended with x402 payment metadata.
+    /// x402 payment challenge. An `ErrorResponse` with x402 payment metadata.
     /// </summary>
     public sealed partial class X402PaymentChallenge
     {

@@ -38,7 +38,7 @@ namespace Exa
         public required bool DryRun { get; set; }
 
         /// <summary>
-        /// Whether there are more monitors matching the filter. If `true`, repeat the request to process the next batch.
+        /// Whether there are more monitors matching the filter. If `true`, repeat the request to process the next batch (for `pause` or `unpause`, include `filter.status` so each repeat advances past already-updated monitors).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("has_more")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -66,7 +66,7 @@ namespace Exa
         /// Whether this was a dry run
         /// </param>
         /// <param name="hasMore">
-        /// Whether there are more monitors matching the filter. If `true`, repeat the request to process the next batch.
+        /// Whether there are more monitors matching the filter. If `true`, repeat the request to process the next batch (for `pause` or `unpause`, include `filter.status` so each repeat advances past already-updated monitors).
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

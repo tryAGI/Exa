@@ -18,7 +18,7 @@ namespace Exa
         /// curl -X DELETE https://api.exa.ai/monitors/&lt;id&gt; \<br/>
         ///   -H "x-api-key: $EXA_API_KEY"
         /// </remarks>
-        global::System.Threading.Tasks.Task<global::Exa.SearchMonitor> DeleteMonitorAsync(
+        global::System.Threading.Tasks.Task<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>> DeleteMonitorAsync(
             string id,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -36,7 +36,7 @@ namespace Exa
         /// curl -X DELETE https://api.exa.ai/monitors/&lt;id&gt; \<br/>
         ///   -H "x-api-key: $EXA_API_KEY"
         /// </remarks>
-        global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.SearchMonitor>> DeleteMonitorAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Exa.AutoSDKHttpResponse<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>>> DeleteMonitorAsResponseAsync(
             string id,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

@@ -98,6 +98,9 @@ namespace Exa
         /// An opaque ID your platform assigns to the end user this request is made for, such as a UUID. Lets Exa attribute usage to that end user rather than your whole team. Must not contain personal information such as an email address, phone number, username, or name. Hash such values before sending them. 1 to 64 characters: letters, digits, underscores, and hyphens. Retained even when your team has Zero Data Retention enabled. Does not affect results.<br/>
         /// Example: 7f3a9c52-1d4e-4b8a-9e60-2c5d8a1f0b37
         /// </param>
+        /// <param name="browse">
+        /// Lets the Agent use a cloud browser during the run when search and page contents can't answer. Only used with `auto` and `ultra` effort. Off by default.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -114,6 +117,7 @@ namespace Exa
             global::System.Collections.Generic.IList<global::Exa.AgentDataSource>? dataSources = default,
             global::Exa.AgentBudget? budget = default,
             string? userIdentifier = default,
+            bool? browse = default,
             global::Exa.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

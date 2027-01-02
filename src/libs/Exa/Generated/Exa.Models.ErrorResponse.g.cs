@@ -4,7 +4,7 @@
 namespace Exa
 {
     /// <summary>
-    /// Standard error envelope returned by the Exa API for failed requests.
+    /// Error response whose `error` is a string and whose `tag` identifies the failure. Endpoints that return `ApiErrorResponse` send `error` as an object instead.
     /// </summary>
     public sealed partial class ErrorResponse
     {

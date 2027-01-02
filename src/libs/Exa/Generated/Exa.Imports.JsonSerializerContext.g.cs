@@ -29,8 +29,6 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersVariant1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersVariant1Format), TypeInfoPropertyName = "CreateImportParametersVariant1Format2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersVariant1Csv))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersDiscriminator))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersDiscriminatorFormat), TypeInfoPropertyName = "CreateImportParametersDiscriminatorFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.UpdateImport))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Exa.Import>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.Import))]
@@ -51,7 +49,6 @@ namespace Exa
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.Entity?), TypeInfoPropertyName = "NullableEntity2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParameters?), TypeInfoPropertyName = "NullableCreateImportParameters2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersVariant1Format?), TypeInfoPropertyName = "NullableCreateImportParametersVariant1Format2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.CreateImportParametersDiscriminatorFormat?), TypeInfoPropertyName = "NullableCreateImportParametersDiscriminatorFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ImportObject?), TypeInfoPropertyName = "NullableImportObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ImportStatus?), TypeInfoPropertyName = "NullableImportStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Exa.ImportFormat?), TypeInfoPropertyName = "NullableImportFormat2")]
@@ -141,10 +138,6 @@ namespace Exa
 
                     || typeToConvert == typeof(global::Exa.CreateImportParametersVariant1Format?)
 
-                    || typeToConvert == typeof(global::Exa.CreateImportParametersDiscriminatorFormat)
-
-                    || typeToConvert == typeof(global::Exa.CreateImportParametersDiscriminatorFormat?)
-
                     || typeToConvert == typeof(global::Exa.ImportObject)
 
                     || typeToConvert == typeof(global::Exa.ImportObject?)
@@ -190,16 +183,6 @@ namespace Exa
                 if (typeToConvert == typeof(global::Exa.CreateImportParametersVariant1Format?))
                 {
                     return new global::Exa.JsonConverters.CreateImportParametersVariant1FormatNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Exa.CreateImportParametersDiscriminatorFormat))
-                {
-                    return new global::Exa.JsonConverters.CreateImportParametersDiscriminatorFormatJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Exa.CreateImportParametersDiscriminatorFormat?))
-                {
-                    return new global::Exa.JsonConverters.CreateImportParametersDiscriminatorFormatNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Exa.ImportObject))

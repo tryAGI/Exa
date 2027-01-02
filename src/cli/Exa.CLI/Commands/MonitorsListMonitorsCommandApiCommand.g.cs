@@ -7,6 +7,12 @@ namespace Exa.CLI.Commands;
 
 internal static partial class MonitorsListMonitorsCommandApiCommand
 {
+    private static Option<string?> Type { get; } = new(
+        name: @"--type")
+    {
+        Description = @"Defaults to search monitors. Pass url for URL monitors or all for both.",
+    };
+
     private static Option<global::Exa.ListMonitorsStatus?> Status { get; } = new(
         name: @"--status")
     {
@@ -63,6 +69,7 @@ internal static partial class MonitorsListMonitorsCommandApiCommand
     {
         var command = new Command(commandName ?? @"list-monitors", @"List monitors
 Lists all monitors for the authenticated team. Supports filtering by status and cursor-based pagination.");
+                        command.Options.Add(Type);
                         command.Options.Add(Status);
                         command.Options.Add(Cursor);
                         command.Options.Add(Limit);
@@ -73,6 +80,7 @@ Lists all monitors for the authenticated team. Supports filtering by status and 
         command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
             await CliRuntime.RunAsync(async () =>
             {
+                        var type = parseResult.GetValue(Type);
                         var status = parseResult.GetValue(Status);
                         var cursor = parseResult.GetValue(Cursor);
                         var limit = parseResult.GetValue(Limit);
@@ -82,6 +90,7 @@ Lists all monitors for the authenticated team. Supports filtering by status and 
 
 
                                 var response = await client.Monitors.ListMonitorsAsync(
+                                    type: type,
                                     status: status,
                                     cursor: cursor,
                                     limit: limit,

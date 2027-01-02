@@ -9,7 +9,8 @@ internal sealed record CreateAgentRunRequestOptionSet(
                      Option<string?> SystemPrompt,
                      Option<global::Exa.AgentEffort?> Effort,
                      Option<string?> PreviousRunId,
-                     Option<string?> UserIdentifier)
+                     Option<string?> UserIdentifier,
+                     Option<bool?> Browse)
 {
     public static CreateAgentRunRequestOptionSet Create(string? prefix = null)
     {
@@ -37,7 +38,8 @@ internal sealed record CreateAgentRunRequestOptionSet(
                 UserIdentifier: new Option<string?>($"--{normalizedPrefix}user-identifier")
                 {
                     Description = @"An opaque ID your platform assigns to the end user this request is made for, such as a UUID. Lets Exa attribute usage to that end user rather than your whole team. Must not contain personal information such as an email address, phone number, username, or name. Hash such values before sending them. 1 to 64 characters: letters, digits, underscores, and hyphens. Retained even when your team has Zero Data Retention enabled. Does not affect results.",
-                }
+                },
+                Browse: CliRuntime.CreateNullableBoolOption(name: $"--{normalizedPrefix}browse", description: @"Lets the Agent use a cloud browser during the run when search and page contents can't answer. Only used with `auto` and `ultra` effort. Off by default.")
         );
     }
 }

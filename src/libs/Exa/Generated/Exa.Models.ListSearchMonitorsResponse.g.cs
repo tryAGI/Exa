@@ -13,7 +13,7 @@ namespace Exa
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("data")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::Exa.SearchMonitor> Data { get; set; }
+        public required global::System.Collections.Generic.IList<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>> Data { get; set; }
 
         /// <summary>
         /// Whether there are more results
@@ -50,7 +50,7 @@ namespace Exa
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ListSearchMonitorsResponse(
-            global::System.Collections.Generic.IList<global::Exa.SearchMonitor> data,
+            global::System.Collections.Generic.IList<global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor>> data,
             bool hasMore,
             string? nextCursor)
         {

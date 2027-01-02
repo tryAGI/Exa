@@ -72,7 +72,7 @@ internal static partial class MonitorsBatchMonitorsCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"batch-monitors", @"Batch action on monitors
-Deletes, pauses, or unpauses the monitors that match the filter. Deletion is permanent. `dry_run` defaults to `true`, so a request only previews the affected monitors unless you set it to `false`. Repeat the request until `has_more` is `false` to process all matches.");
+Deletes, pauses, or unpauses the monitors that match the filter. Deletion is permanent. `dry_run` defaults to `true`, so a request only previews the first matching batch without modifying monitors. With `dry_run` set to `false`, repeat the request until `has_more` is `false` to process all matches (for `pause` or `unpause`, include `filter.status` such as `active` or `paused` so each repeat advances past already-updated monitors).");
                         command.Options.Add(ActionOption);
                         command.Options.Add(Filter);
                         command.Options.Add(DryRun);

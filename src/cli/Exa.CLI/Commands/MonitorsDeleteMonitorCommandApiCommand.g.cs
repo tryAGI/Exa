@@ -13,7 +13,7 @@ internal static partial class MonitorsDeleteMonitorCommandApiCommand
         Description = @"The monitor ID",
     };
 
-                    private static string FormatResponse(ParseResult parseResult, global::Exa.SearchMonitor value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    private static string FormatResponse(ParseResult parseResult, global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor> value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -29,7 +29,7 @@ internal static partial class MonitorsDeleteMonitorCommandApiCommand
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::Exa.SearchMonitor value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::Exa.OneOf<global::Exa.SearchMonitor, global::Exa.UrlMonitor> value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 

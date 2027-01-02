@@ -16,7 +16,7 @@ namespace Exa
         public required string CustomId { get; set; }
 
         /// <summary>
-        /// HTTP method of the batched request. POST-only in v1.
+        /// HTTP method of the batched request.
         /// </summary>
         /// <default>"POST"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("method")]
@@ -56,7 +56,7 @@ namespace Exa
         /// Request body for the target route. Must be a JSON object; `stream: true` is not allowed.
         /// </param>
         /// <param name="method">
-        /// HTTP method of the batched request. POST-only in v1.
+        /// HTTP method of the batched request.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

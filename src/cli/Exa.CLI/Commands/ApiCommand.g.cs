@@ -13,7 +13,9 @@ internal static partial class ApiCommand
         var command = new Command("api", "Generated endpoint commands.");
 
                          command.Subcommands.Add(AgentApiGroupCommand.Create());
+                         command.Subcommands.Add(APIKeysApiGroupCommand.Create());
                          command.Subcommands.Add(BatchesApiGroupCommand.Create());
+                         command.Subcommands.Add(BillingApiGroupCommand.Create());
                          command.Subcommands.Add(DefaultApiGroupCommand.Create());
                          command.Subcommands.Add(EnrichmentsApiGroupCommand.Create());
                          command.Subcommands.Add(EventsApiGroupCommand.Create());
@@ -24,6 +26,7 @@ internal static partial class ApiCommand
                          command.Subcommands.Add(RunsApiGroupCommand.Create());
                          command.Subcommands.Add(SearchesApiGroupCommand.Create());
                          command.Subcommands.Add(TeamsApiGroupCommand.Create());
+                         command.Subcommands.Add(UsageApiGroupCommand.Create());
                          command.Subcommands.Add(WebhooksApiGroupCommand.Create());
                          command.Subcommands.Add(WebhooksAttemptsApiGroupCommand.Create());
                          command.Subcommands.Add(WebsetsApiGroupCommand.Create());

@@ -74,6 +74,12 @@ namespace Exa
         public string? UserIdentifier { get; set; }
 
         /// <summary>
+        /// Lets the Agent use a cloud browser during the run when search and page contents can't answer. Only used with `auto` and `ultra` effort. Off by default.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("browse")]
+        public bool? Browse { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -112,6 +118,9 @@ namespace Exa
         /// An opaque ID your platform assigns to the end user this request is made for, such as a UUID. Lets Exa attribute usage to that end user rather than your whole team. Must not contain personal information such as an email address, phone number, username, or name. Hash such values before sending them. 1 to 64 characters: letters, digits, underscores, and hyphens. Retained even when your team has Zero Data Retention enabled. Does not affect results.<br/>
         /// Example: 7f3a9c52-1d4e-4b8a-9e60-2c5d8a1f0b37
         /// </param>
+        /// <param name="browse">
+        /// Lets the Agent use a cloud browser during the run when search and page contents can't answer. Only used with `auto` and `ultra` effort. Off by default.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -125,7 +134,8 @@ namespace Exa
             global::System.Collections.Generic.Dictionary<string, string>? metadata,
             global::System.Collections.Generic.IList<global::Exa.AgentDataSource>? dataSources,
             global::Exa.AgentBudget? budget,
-            string? userIdentifier)
+            string? userIdentifier,
+            bool? browse)
         {
             this.Query = query ?? throw new global::System.ArgumentNullException(nameof(query));
             this.SystemPrompt = systemPrompt;
@@ -137,6 +147,7 @@ namespace Exa
             this.DataSources = dataSources;
             this.Budget = budget;
             this.UserIdentifier = userIdentifier;
+            this.Browse = browse;
         }
 
         /// <summary>
